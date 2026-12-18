@@ -1,1 +1,1968 @@
-<a>https://drive.google.com/drive/folders/1URnjrWUlabv_SCPO7xTocyl8zZlpd6lY?usp=drive_link</a>
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMatch AI — Nền tảng Kết nối Học sinh & Gia sư bằng AI Tăng cường</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+                        'glow': '0 0 30px -5px rgba(79, 70, 229, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #334155; }
+        .glass-nav { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+        .dark .glass-nav { background: rgba(15, 23, 42, 0.85); }
+        .bento-card { transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease; }
+        .bento-card:hover { transform: translateY(-2px); }
+        input[type="range"] { accent-color: #4F46E5; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-300">
+
+    <!-- ==================== STICKY GLASS NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Left: Logo & Role Switcher -->
+                <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+                    <button onclick="goHomeForRole()" class="flex items-center gap-2 group focus:outline-none">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <div class="hidden sm:block text-left leading-none">
+                            <span class="font-display font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">EduMatch</span><span class="font-display font-extrabold text-lg tracking-tight text-indigo-600 dark:text-indigo-400">AI</span>
+                        </div>
+                    </button>
+
+                    <!-- Role Switcher Pill -->
+                    <div class="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                        <button onclick="switchRole('student')" id="role-btn-student" class="px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold transition-all">Học sinh</button>
+                        <button onclick="switchRole('tutor')" id="role-btn-tutor" class="px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold transition-all">Gia sư</button>
+                    </div>
+                </div>
+
+                <!-- Center: Dynamic Desktop Navigation -->
+                <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-900/80 p-1 rounded-xl border border-slate-200/60 dark:border-slate-800 overflow-x-auto no-scrollbar">
+                    <!-- Rendered dynamically by role -->
+                </nav>
+
+                <!-- Right: Notifications, Reset Demo, Theme, Mobile Menu -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="toggleNotifications()" class="relative p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Thông báo">
+                        <i data-lucide="bell" class="w-4 h-4"></i>
+                        <span id="notif-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">2</span>
+                    </button>
+
+                    <button onclick="resetDemoData()" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium transition-colors" title="Khôi phục dữ liệu mẫu">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        <span class="hidden xl:inline">Dữ liệu mẫu</span>
+                    </button>
+
+                    <button onclick="toggleTheme()" aria-label="Đổi giao diện Sáng/Tối" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                    </button>
+
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1">
+            <!-- Rendered dynamically by role -->
+        </div>
+
+        <!-- Notification Dropdown -->
+        <div id="notif-dropdown" class="hidden absolute right-4 sm:right-8 top-16 mt-2 w-80 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-3 z-50">
+            <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100 dark:border-slate-800">
+                <span class="font-display font-bold text-xs uppercase tracking-wider text-slate-500">Thông báo mới</span>
+                <button onclick="clearNotifications()" class="text-[11px] font-semibold text-indigo-600 hover:underline">Đánh dấu đã đọc</button>
+            </div>
+            <div id="notif-list" class="space-y-2 max-h-64 overflow-y-auto text-xs"></div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="min-h-screen pb-20">
+
+        <!-- ============================================================ -->
+        <!-- STUDENT VIEW 1: TÌM GIA SƯ (HERO + BENTO + MARKETPLACE)      -->
+        <!-- ============================================================ -->
+        <section id="view-student-home" class="view-section">
+            <!-- Hero -->
+            <div class="relative overflow-hidden pt-10 pb-14 lg:pt-16 lg:pb-20">
+                <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[800px] h-[380px] bg-gradient-to-tr from-indigo-500/15 via-violet-500/10 to-emerald-400/15 blur-3xl rounded-full"></div>
+                <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/80 text-indigo-700 dark:text-indigo-300 text-xs font-semibold mb-5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Nền tảng EdTech AI toàn diện cho Học sinh & Gia sư
+                    </div>
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 dark:text-white leading-[1.15] mb-4">
+                        Tìm đúng gia sư <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-emerald-500">hợp phong cách học</span><br class="hidden sm:block"> cùng hệ sinh thái AI đồng hành
+                    </h1>
+                    <p class="max-w-2xl mx-auto text-sm sm:text-base text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+                        Khảo sát năng lực đầu vào, ghép đôi gia sư chuẩn xác 98%, quản lý học liệu & thời gian tập trung thông minh trong một không gian duy nhất.
+                    </p>
+
+                    <!-- AI Semantic Search -->
+                    <div class="max-w-3xl mx-auto bg-white dark:bg-slate-900 p-2 rounded-2xl shadow-xl shadow-slate-200/60 dark:shadow-none border border-slate-200 dark:border-slate-800 focus-within:ring-2 focus-within:ring-indigo-500/40">
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                            <div class="flex-1 flex items-center gap-3 px-3 py-2">
+                                <i data-lucide="sparkles" class="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0"></i>
+                                <input id="ai-smart-search" type="text" placeholder="Mô tả nhu cầu: VD 'Toán 9 ôn thi vào 10 chuyên, dạy bản chất, dưới 250k/h'..." class="w-full bg-transparent text-sm sm:text-base text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none">
+                            </div>
+                            <button onclick="runSmartSearch()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md shadow-indigo-500/20 transition-all shrink-0">
+                                <i data-lucide="cpu" class="w-4 h-4"></i> Phân tích AI
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Chips & Action Buttons -->
+                    <div class="max-w-3xl mx-auto mt-4 flex flex-wrap items-center justify-center gap-2">
+                        <button onclick="applyQuickChip('Toán 9 ôn thi vào 10 chuyên, dạy từ bản chất, dưới 250k/h')" class="text-xs px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 text-slate-700 dark:text-slate-300">Toán 9 ôn thi vào 10 chuyên</button>
+                        <button onclick="applyQuickChip('Vật lý đại cương / Điện từ, lấy lại gốc, dưới 220k/h')" class="text-xs px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 text-slate-700 dark:text-slate-300">Vật lý đại cương / Điện từ</button>
+                        <button onclick="applyQuickChip('IELTS Writing 7.5+ và Speaking cấp tốc Online 1-1')" class="text-xs px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 text-slate-700 dark:text-slate-300">IELTS Writing 7.5+</button>
+                        <button onclick="applyQuickChip('Hóa học căn bản đến nâng cao, luyện đề thực chiến')" class="text-xs px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 text-slate-700 dark:text-slate-300">Hóa học căn bản đến nâng cao</button>
+                    </div>
+
+                    <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+                        <button onclick="openMatcherModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold hover:opacity-90 transition-all">
+                            <i data-lucide="wand-2" class="w-4 h-4"></i> Trình ghép đôi AI 3 bước
+                        </button>
+                        <button onclick="switchView('student-survey')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold hover:border-indigo-400 transition-all">
+                            <i data-lucide="radar" class="w-4 h-4 text-indigo-600"></i> Làm Khảo sát Năng lực AI
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bento Grid Features -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div onclick="switchView('student-survey')" class="bento-card cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 flex items-center justify-center mb-3"><i data-lucide="radar" class="w-5 h-5"></i></div>
+                        <h3 class="font-display font-bold text-base mb-1">Khảo sát DNA Học tập</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Chẩn đoán lỗ hổng kiến thức & phong cách tiếp thu bằng biểu đồ năng lực.</p>
+                    </div>
+                    <div onclick="switchView('student-materials')" class="bento-card cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 flex items-center justify-center mb-3"><i data-lucide="folder-open" class="w-5 h-5"></i></div>
+                        <h3 class="font-display font-bold text-base mb-1">Kho Học liệu thông minh</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Đồng bộ tài liệu gia sư giao, AI tóm tắt trọng tâm & tạo quiz ôn tập.</p>
+                    </div>
+                    <div onclick="switchView('student-schedule')" class="bento-card cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft">
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-600 flex items-center justify-center mb-3"><i data-lucide="clock" class="w-5 h-5"></i></div>
+                        <h3 class="font-display font-bold text-base mb-1">Quản lý Thời gian & Pomodoro</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Time-blocking lịch tuần, đồng hồ tập trung & Báo cáo AI sau buổi học.</p>
+                    </div>
+                    <div onclick="switchRole('tutor')" class="bento-card cursor-pointer bg-gradient-to-br from-indigo-600 to-violet-600 text-white p-5 rounded-3xl shadow-glow">
+                        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center mb-3"><i data-lucide="graduation-cap" class="w-5 h-5"></i></div>
+                        <h3 class="font-display font-bold text-base mb-1">Không gian Gia sư 360°</h3>
+                        <p class="text-xs text-indigo-100 leading-relaxed">Quản lý học sinh CRM, giao học liệu & xác minh hồ sơ chuẩn quốc tế →</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Marketplace -->
+            <div id="marketplace-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Marketplace Gia sư xác thực</span>
+                        <h2 class="font-display font-bold text-2xl text-slate-900 dark:text-white mt-0.5">Đề xuất gia sư phù hợp nhất</h2>
+                    </div>
+                    <div class="text-xs font-medium text-slate-500">Đang hiển thị <strong id="tutor-count" class="text-slate-900 dark:text-white">8</strong> gia sư</div>
+                </div>
+
+                <!-- AI Reasoning Banner -->
+                <div id="ai-reasoning-banner" class="hidden mb-5 p-4 rounded-2xl bg-indigo-50/90 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0"><i data-lucide="sparkles" class="w-4 h-4"></i></div>
+                        <div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Phân tích ngữ nghĩa AI</div>
+                            <p id="ai-reasoning-text" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 mt-0.5"></p>
+                        </div>
+                    </div>
+                    <button onclick="resetSmartSearch()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shrink-0">Xóa lọc AI</button>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-soft mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Môn học</label>
+                        <select id="filter-subject" onchange="renderTutors()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="all">Tất cả môn học</option>
+                            <option value="Toán">Toán học</option>
+                            <option value="Tiếng Anh">Tiếng Anh / IELTS</option>
+                            <option value="Vật lý">Vật lý</option>
+                            <option value="Hóa học">Hóa học</option>
+                            <option value="Lập trình">Lập trình</option>
+                        </select>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <label class="text-xs font-semibold text-slate-500">Học phí tối đa</label>
+                            <span id="price-filter-label" class="text-xs font-bold text-indigo-600 dark:text-indigo-400">400.000đ/h</span>
+                        </div>
+                        <input id="filter-price" type="range" min="150000" max="400000" step="10000" value="400000" oninput="updatePriceLabel(); renderTutors()" class="w-full">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Hình thức</label>
+                        <select id="filter-format" onchange="renderTutors()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="all">Tất cả (Online & Offline)</option>
+                            <option value="Online 1-1">Online 1-1</option>
+                            <option value="Trực tiếp">Trực tiếp tại nhà</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Sắp xếp</label>
+                        <select id="filter-sort" onchange="renderTutors()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="ai_match">AI Đề xuất (% Match)</option>
+                            <option value="rating">Đánh giá cao nhất</option>
+                            <option value="price_asc">Học phí thấp đến cao</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tutor Cards Grid -->
+                <div id="tutor-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- STUDENT VIEW 2: KHẢO SÁT AI (LEARNER DNA & RADAR CHART)      -->
+        <!-- ============================================================ -->
+        <section id="view-student-survey" class="view-section hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-xs font-bold mb-2">
+                        <i data-lucide="radar" class="w-3.5 h-3.5"></i> AI Diagnostic Assessment
+                    </span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">Khảo sát Năng lực & Phong cách học tập</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Hoàn thành 4 bước để AI xây dựng hồ sơ Learner DNA và ghép đôi gia sư tối ưu nhất.</p>
+                </div>
+                <button onclick="resetSurvey()" class="text-xs font-semibold px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800">
+                    Làm lại khảo sát
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left: 4-Step Interactive Survey Form (7 cols) -->
+                <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-soft space-y-6">
+                    <!-- Step 1 -->
+                    <div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+                            <h3 class="font-display font-bold text-base">Mục tiêu & Môn học trọng tâm</h3>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Môn học</label>
+                                <select id="sv-subject" onchange="updateSurveyLive()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                                    <option value="Toán">Toán học</option>
+                                    <option value="Vật lý">Vật lý</option>
+                                    <option value="Hóa học">Hóa học</option>
+                                    <option value="Tiếng Anh">Tiếng Anh / IELTS</option>
+                                    <option value="Lập trình">Tin học / Lập trình</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Mục tiêu chính</label>
+                                <select id="sv-goal" onchange="updateSurveyLive()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                                    <option value="Luyện thi vào 10 / Chuyên">Luyện thi vào 10 / Chuyên</option>
+                                    <option value="Mất gốc -> Khá (7.5+)">Mất gốc -> Khá (7.5+)</option>
+                                    <option value="Luyện thi THPT QG / ĐH">Luyện thi THPT QG / ĐH</option>
+                                    <option value="Học thuật Đại học">Học thuật Đại học</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Thời hạn mục tiêu</label>
+                                <select id="sv-deadline" onchange="updateSurveyLive()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                                    <option value="3 tháng">3 tháng tới</option>
+                                    <option value="1 tháng (Cấp tốc)">1 tháng (Cấp tốc)</option>
+                                    <option value="6 tháng">6 tháng tới</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+                            <h3 class="font-display font-bold text-base">Phong cách tiếp thu (Learning Style)</h3>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-indigo-400">
+                                <input type="radio" name="sv-style" value="Hiểu sâu bản chất" checked onchange="updateSurveyLive()" class="mt-1 accent-indigo-600">
+                                <div>
+                                    <div class="text-sm font-bold">Tư duy bản chất & Chứng minh</div>
+                                    <div class="text-[11px] text-slate-500">Hiểu rõ gốc rễ công thức, không học vẹt</div>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-indigo-400">
+                                <input type="radio" name="sv-style" value="Tương tác trực quan" onchange="updateSurveyLive()" class="mt-1 accent-indigo-600">
+                                <div>
+                                    <div class="text-sm font-bold">Trực quan hình ảnh & Mô phỏng</div>
+                                    <div class="text-[11px] text-slate-500">Dễ nhớ qua sơ đồ tư duy, ví dụ thực tế</div>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-indigo-400">
+                                <input type="radio" name="sv-style" value="Luyện đề thực chiến" onchange="updateSurveyLive()" class="mt-1 accent-indigo-600">
+                                <div>
+                                    <div class="text-sm font-bold">Thực chiến giải đề tốc độ</div>
+                                    <div class="text-[11px] text-slate-500">Tối ưu kỹ năng bấm giờ & mẹo làm bài</div>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-indigo-400">
+                                <input type="radio" name="sv-style" value="Lấy lại gốc từ đầu" onchange="updateSurveyLive()" class="mt-1 accent-indigo-600">
+                                <div>
+                                    <div class="text-sm font-bold">Hỏi đáp 1-1 kiên nhẫn từ đầu</div>
+                                    <div class="text-[11px] text-slate-500">Chậm rãi, bám sát từng bước nhỏ</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+                            <h3 class="font-display font-bold text-base">Tự đánh giá năng lực hiện tại (Thang 1 - 5)</h3>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1"><span>Kiến thức nền tảng</span><strong id="sv-val-base" class="text-indigo-600">4/5</strong></div>
+                                <input id="sv-base" type="range" min="1" max="5" value="4" oninput="updateSurveyLive()" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1"><span>Tư duy giải bài khó</span><strong id="sv-val-logic" class="text-indigo-600">3/5</strong></div>
+                                <input id="sv-logic" type="range" min="1" max="5" value="3" oninput="updateSurveyLive()" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1"><span>Tốc độ làm bài</span><strong id="sv-val-speed" class="text-indigo-600">2/5</strong></div>
+                                <input id="sv-speed" type="range" min="1" max="5" value="2" oninput="updateSurveyLive()" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1"><span>Kỹ năng trình bày</span><strong id="sv-val-present" class="text-indigo-600">4/5</strong></div>
+                                <input id="sv-present" type="range" min="1" max="5" value="4" oninput="updateSurveyLive()" class="w-full">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">4</span>
+                            <h3 class="font-display font-bold text-base">Thói quen & Quỹ thời gian</h3>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Khung giờ hiệu quả</label>
+                                <select id="sv-time" onchange="updateSurveyLive()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                                    <option value="Buổi tối (19h30 - 22h)">Buổi tối (19h30 - 22h)</option>
+                                    <option value="Buổi sáng (8h - 11h)">Buổi sáng (8h - 11h)</option>
+                                    <option value="Buổi chiều (14h - 17h)">Buổi chiều (14h - 17h)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Tự học / tuần</label>
+                                <select id="sv-hours" onchange="updateSurveyLive()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                                    <option value="4-6 giờ/tuần">4 - 6 giờ / tuần</option>
+                                    <option value="7-10 giờ/tuần" selected>7 - 10 giờ / tuần</option>
+                                    <option value="Trên 10 giờ/tuần">Trên 10 giờ / tuần</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Khó khăn lớn nhất</label>
+                                <select id="sv-blocker" onchange="updateSurveyLive()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                                    <option value="Dễ mất tập trung">Dễ mất tập trung</option>
+                                    <option value="Thiếu lộ trình rõ ràng">Thiếu lộ trình rõ ràng</option>
+                                    <option value="Ngại hỏi bài khi chưa hiểu">Ngại hỏi bài khi chưa hiểu</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="btn-ai-survey" onclick="analyzeSurveyWithAI()" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:opacity-95 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i> Phân tích sâu bằng Gemini AI & Lưu Learner DNA
+                    </button>
+                </div>
+
+                <!-- Right: Live Learner DNA & Radar Chart (5 cols) -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-soft">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Hồ sơ Learner DNA</span>
+                                <h3 id="dna-style-title" class="font-display font-bold text-lg text-slate-900 dark:text-white">Tư duy bản chất</h3>
+                            </div>
+                            <span id="dna-subject-badge" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-xs font-bold">Toán</span>
+                        </div>
+
+                        <!-- SVG Radar Chart -->
+                        <div class="flex justify-center my-3">
+                            <svg id="radar-chart" viewBox="0 0 260 220" class="w-64 h-52"></svg>
+                        </div>
+
+                        <!-- Priority Gaps -->
+                        <div class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900/70 mb-4">
+                            <div class="text-xs font-bold text-amber-800 dark:text-amber-400 mb-1 flex items-center gap-1.5">
+                                <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> Lỗ hổng ưu tiên khắc phục
+                            </div>
+                            <p id="dna-gaps" class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+                        </div>
+
+                        <!-- AI Deep Analysis Output -->
+                        <div id="sv-ai-result" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
+                            Bấm <strong>"Phân tích sâu bằng Gemini AI"</strong> để nhận chiến lược học tập cá nhân hóa và danh sách 3 gia sư khớp DNA của bạn nhất.
+                        </div>
+
+                        <button onclick="applySurveyToMarketplace()" class="w-full py-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-600 hover:text-white text-indigo-600 dark:text-indigo-400 font-bold text-xs transition-colors flex items-center justify-center gap-1.5">
+                            Áp dụng hồ sơ DNA vào bộ lọc Tìm Gia sư <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- STUDENT VIEW 3: QUẢN LÝ HỌC LIỆU                             -->
+        <!-- ============================================================ -->
+        <section id="view-student-materials" class="view-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Smart Study Library</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-0.5">Quản lý Học liệu của tôi</h2>
+                </div>
+                <button onclick="openAddMaterialModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm">
+                    <i data-lucide="plus" class="w-4 h-4"></i> Thêm học liệu mới
+                </button>
+            </div>
+
+            <!-- Quick KPIs -->
+            <div id="mat-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6"></div>
+
+            <!-- Filter Toolbar -->
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
+                    <input id="mat-search" oninput="renderMaterials()" type="text" placeholder="Tìm tên học liệu..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <select id="mat-filter-subject" onchange="renderMaterials()" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                    <option value="all">Tất cả môn học</option>
+                    <option value="Toán">Toán</option>
+                    <option value="Vật lý">Vật lý</option>
+                    <option value="Hóa học">Hóa học</option>
+                    <option value="Tiếng Anh">Tiếng Anh</option>
+                    <option value="Lập trình">Lập trình</option>
+                </select>
+                <select id="mat-filter-type" onchange="renderMaterials()" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                    <option value="all">Tất cả định dạng</option>
+                    <option value="PDF/Giáo án">PDF / Giáo án</option>
+                    <option value="Phiếu bài tập">Phiếu bài tập</option>
+                    <option value="Video buổi học">Video buổi học</option>
+                    <option value="Ghi chú AI">Ghi chú AI / Flashcard</option>
+                </select>
+                <select id="mat-filter-source" onchange="renderMaterials()" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                    <option value="all">Tất cả nguồn</option>
+                    <option value="Gia sư giao">Gia sư giao</option>
+                    <option value="Tự tải lên">Tự tải lên</option>
+                </select>
+            </div>
+
+            <!-- Materials Grid -->
+            <div id="materials-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- STUDENT VIEW 4: THỜI GIAN & LỊCH HỌC (TIME-BLOCKING+POMODORO)-->
+        <!-- ============================================================ -->
+        <section id="view-student-schedule" class="view-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Time & Focus Workspace</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-0.5">Quản lý Thời gian & Lịch học</h2>
+                </div>
+                <button onclick="openAddSessionModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm">
+                    <i data-lucide="calendar-plus" class="w-4 h-4"></i> Thêm phiên học vào lịch
+                </button>
+            </div>
+
+            <!-- Weekly Performance Stats -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft">
+                    <div class="text-xs text-slate-500">Tổng giờ học tuần này</div>
+                    <div class="font-display font-extrabold text-2xl text-indigo-600 dark:text-indigo-400 mt-1"><span id="stat-study-hours">8.5</span>h <span class="text-xs font-normal text-slate-400">/ 12h</span></div>
+                    <div class="h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full mt-2 overflow-hidden"><div id="stat-hours-bar" class="h-full bg-indigo-600 rounded-full" style="width:71%"></div></div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft">
+                    <div class="text-xs text-slate-500">Chuỗi ngày học (Streak)</div>
+                    <div class="font-display font-extrabold text-2xl text-amber-500 mt-1 flex items-center gap-1.5"><i data-lucide="flame" class="w-5 h-5 fill-amber-500"></i> 7 ngày</div>
+                    <div class="text-[11px] text-slate-400 mt-1">Giữ vững phong độ nhé!</div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft">
+                    <div class="text-xs text-slate-500">Nhiệm vụ đã xong</div>
+                    <div id="stat-tasks-done" class="font-display font-extrabold text-2xl text-emerald-600 mt-1">2 / 4</div>
+                    <div class="text-[11px] text-slate-400 mt-1">Cập nhật thời gian thực</div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft">
+                    <div class="text-xs text-slate-500">Báo cáo AI mới nhất</div>
+                    <button onclick="openReportModal()" class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                        <i data-lucide="file-bar-chart-2" class="w-4 h-4"></i> Xem báo cáo buổi #12 →
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left: Weekly Time-blocking Grid (8 cols) -->
+                <div class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-soft">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <h3 class="font-display font-bold text-base">Thời khóa biểu tuần (Thứ 2 — Chủ nhật)</h3>
+                        <div class="flex items-center gap-3 text-[11px] font-semibold">
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span> Gia sư 1-1</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Tự học</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Kiểm tra/Ôn thi</span>
+                        </div>
+                    </div>
+                    <div id="weekly-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-7 gap-2.5"></div>
+                </div>
+
+                <!-- Right: Pomodoro Timer + Study Tasks (4 cols) -->
+                <div class="lg:col-span-4 space-y-5">
+                    <!-- Pomodoro Focus Timer -->
+                    <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-3xl p-5 shadow-lg">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-300 flex items-center gap-1.5"><i data-lucide="timer" class="w-4 h-4"></i> Pomodoro Focus</span>
+                            <select id="pomo-subject" class="bg-white/10 text-white text-xs rounded-lg px-2 py-1 border border-white/15 focus:outline-none">
+                                <option class="text-slate-900">Toán 9</option>
+                                <option class="text-slate-900">Vật lý</option>
+                                <option class="text-slate-900">IELTS</option>
+                            </select>
+                        </div>
+                        <div class="flex gap-1.5 mb-4">
+                            <button onclick="setPomodoroMode(25, this)" class="pomo-mode-btn flex-1 py-1.5 rounded-lg bg-indigo-600 text-xs font-bold">25p</button>
+                            <button onclick="setPomodoroMode(50, this)" class="pomo-mode-btn flex-1 py-1.5 rounded-lg bg-white/10 text-xs font-semibold">50p</button>
+                            <button onclick="setPomodoroMode(5, this)" class="pomo-mode-btn flex-1 py-1.5 rounded-lg bg-white/10 text-xs font-semibold">Nghỉ 5p</button>
+                        </div>
+                        <div id="pomo-display" class="font-display font-extrabold text-5xl text-center tracking-tight my-4">25:00</div>
+                        <div class="flex gap-2">
+                            <button id="pomo-toggle-btn" onclick="togglePomodoro()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs">Bắt đầu</button>
+                            <button onclick="resetPomodoro()" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">Đặt lại</button>
+                            <button onclick="logPomodoroSession()" class="px-3.5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-xs font-bold" title="Ghi nhận phiên học vào thống kê tuần">+ Ghi nhận</button>
+                        </div>
+                    </div>
+
+                    <!-- Task & Deadline Manager -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-soft">
+                        <h3 class="font-display font-bold text-base mb-3 flex items-center gap-2"><i data-lucide="check-square" class="w-4 h-4 text-indigo-600"></i> Nhiệm vụ & Deadline</h3>
+                        <form onsubmit="addStudyTask(event)" class="flex gap-2 mb-3">
+                            <input id="new-task-title" required type="text" placeholder="Thêm bài tập / deadline..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <select id="new-task-priority" class="px-2 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs">
+                                <option value="Cao">Cao</option>
+                                <option value="Trung bình" selected>TB</option>
+                                <option value="Thấp">Thấp</option>
+                            </select>
+                            <button type="submit" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">+</button>
+                        </form>
+                        <div id="study-tasks-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- STUDENT VIEW 5: CỐ VẤN AI (LỘ TRÌNH + CHAT GEMINI)           -->
+        <!-- ============================================================ -->
+        <section id="view-student-advisor" class="view-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+            <div class="mb-6">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-xs font-bold mb-2">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Powered by Gemini AI
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">Lộ trình cá nhân hóa & Cố vấn AI</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-soft">
+                        <h3 class="font-display font-bold text-base mb-4">Thiết kế lộ trình học tập tự động</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                            <input id="rm-subject" type="text" value="Toán lớp 9 ôn thi vào 10" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                            <select id="rm-level" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                                <option>Mất gốc / Trung bình (5-6đ)</option>
+                                <option selected>Khá (7-7.5đ)</option>
+                                <option>Giỏi, mục tiêu 9-10đ</option>
+                            </select>
+                            <input id="rm-goal" type="text" value="Đạt 8.75+ thi vào trường top đầu" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                            <select id="rm-duration" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                                <option>1 tháng (Cấp tốc)</option>
+                                <option selected>3 tháng (Tiêu chuẩn)</option>
+                                <option>6 tháng (Toàn diện)</option>
+                            </select>
+                        </div>
+                        <button id="rm-btn" onclick="generateAIRoadmap()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center justify-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i> Khởi tạo lộ trình bằng AI
+                        </button>
+                    </div>
+                    <div id="rm-output" class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-soft text-sm text-slate-500 text-center py-10">
+                        Bấm nút phía trên để AI thiết kế lộ trình học tập chi tiết 3 giai đoạn cho bạn.
+                    </div>
+                </div>
+
+                <!-- AI Advisor Chat -->
+                <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft flex flex-col h-[540px] overflow-hidden">
+                    <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3 bg-slate-50/70 dark:bg-slate-950/50">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 text-white flex items-center justify-center"><i data-lucide="bot" class="w-5 h-5"></i></div>
+                        <div>
+                            <div class="font-display font-bold text-sm">AI Cố vấn học tập</div>
+                            <div class="text-[11px] text-emerald-600 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Trực tuyến 24/7</div>
+                        </div>
+                    </div>
+                    <div id="advisor-messages" class="flex-1 p-4 overflow-y-auto space-y-3 text-sm">
+                        <div class="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tl-none px-4 py-2.5 text-slate-800 dark:text-slate-200">
+                            Chào bạn! Mình là <strong>AI Cố vấn EduMatch</strong>. Bạn cần tư vấn lộ trình, cách chọn gia sư hay mẹo ôn thi? Hãy nhắn cho mình nhé!
+                        </div>
+                    </div>
+                    <form onsubmit="sendAdvisorMessage(event)" class="p-3 border-t border-slate-200 dark:border-slate-800 flex gap-2">
+                        <input id="advisor-input" type="text" placeholder="Hỏi AI: Làm sao cải thiện tốc độ giải Toán?" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button type="submit" class="p-2.5 rounded-xl bg-indigo-600 text-white"><i data-lucide="send" class="w-4 h-4"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TUTOR VIEW 1: QUẢN LÝ HỌC SINH (CRM & PENDING REQUESTS)      -->
+        <!-- ============================================================ -->
+        <section id="view-tutor-students" class="view-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Tutor CRM Workspace</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-0.5">Quản lý Học sinh & Yêu cầu mới</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="tutor-verified-pill" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 text-xs font-bold border border-amber-200 dark:border-amber-800">Hồ sơ: Chưa xác minh</span>
+                    <button onclick="switchView('tutor-profile')" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">Hoàn thiện hồ sơ →</button>
+                </div>
+            </div>
+
+            <!-- Tutor KPIs -->
+            <div id="tutor-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6"></div>
+
+            <!-- Pending Trial Requests -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-soft mb-6">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-display font-bold text-base flex items-center gap-2">
+                        <i data-lucide="inbox" class="w-4 h-4 text-indigo-600"></i> Yêu cầu học thử chờ duyệt
+                        <span id="pending-count-badge" class="px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-600 text-xs font-bold">0</span>
+                    </h3>
+                    <span class="text-xs text-slate-400">Tự động đồng bộ khi Học sinh đặt lịch</span>
+                </div>
+                <div id="pending-requests-list" class="space-y-3"></div>
+            </div>
+
+            <!-- Student CRM Table -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-soft">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <h3 class="font-display font-bold text-base">Danh sách Học sinh đang kèm (CRM)</h3>
+                    <div class="flex gap-2">
+                        <input id="crm-search" oninput="renderTutorCRM()" type="text" placeholder="Tìm tên học sinh..." class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none">
+                        <select id="crm-filter" onchange="renderTutorCRM()" class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs">
+                            <option value="all">Tất cả trạng thái</option>
+                            <option value="Đang học">Đang học</option>
+                            <option value="Học thử">Học thử</option>
+                            <option value="Cần chú ý">Cần chú ý</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-100 dark:border-slate-800 text-[11px] uppercase text-slate-400">
+                                <th class="py-2.5 px-3">Học sinh & Môn</th>
+                                <th class="py-2.5 px-3">Mục tiêu</th>
+                                <th class="py-2.5 px-3">Tiến độ lộ trình</th>
+                                <th class="py-2.5 px-3">Buổi tới / Còn lại</th>
+                                <th class="py-2.5 px-3">Trạng thái</th>
+                                <th class="py-2.5 px-3 text-right">Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="crm-table-body" class="text-sm divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TUTOR VIEW 2: HỒ SƠ & XÁC MINH GIA SƯ                        -->
+        <!-- ============================================================ -->
+        <section id="view-tutor-profile" class="view-section hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+            <!-- Verification Status Header -->
+            <div class="bg-gradient-to-r from-indigo-600 to-violet-700 text-white rounded-3xl p-6 mb-6 shadow-glow flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur flex flex-col items-center justify-center shrink-0">
+                        <span id="prof-percent" class="font-display font-extrabold text-xl">60%</span>
+                        <span class="text-[10px] text-indigo-100">Hoàn thiện</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h2 class="font-display font-extrabold text-xl sm:text-2xl">Trung tâm Hồ sơ & Xác minh Gia sư</h2>
+                            <span id="prof-status-badge" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-900 text-xs font-bold">Chưa đủ điều kiện</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-indigo-100 mt-1">Hoàn thiện đủ các mục bắt buộc để nhận huy hiệu <strong>Verified</strong> và tăng <strong>3x lượt học sinh đặt lịch</strong>.</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                    <button onclick="submitTutorVerification()" class="px-4 py-2.5 rounded-xl bg-white text-indigo-700 font-bold text-xs shadow-sm hover:bg-indigo-50">Gửi hồ sơ xét duyệt</button>
+                    <button id="btn-demo-approve" onclick="demoApproveTutor()" class="hidden px-4 py-2.5 rounded-xl bg-emerald-400 text-slate-950 font-bold text-xs shadow-sm hover:bg-emerald-300">Demo: Admin duyệt ngay ✓</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left: 5-Item Checklist (8 cols) -->
+                <div class="lg:col-span-8 space-y-5">
+                    <!-- 1. eKYC -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-soft">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display font-bold text-base flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-600 text-xs font-bold flex items-center justify-center">1</span>
+                                Định danh cá nhân (eKYC — Bắt buộc)
+                            </h3>
+                            <span id="chk-ekyc-badge" class="text-xs font-bold text-amber-600">Chưa hoàn tất</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                            <input id="tp-fullname" oninput="updateTutorProfileState()" type="text" value="ThS. Nguyễn Minh Quân" placeholder="Họ và tên trên CCCD" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                            <input id="tp-idnum" oninput="updateTutorProfileState()" type="text" value="001098012345" placeholder="Số CCCD" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="simulateUpload('ekycFront')" id="btn-up-ekycFront" class="px-3 py-2 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs font-semibold hover:border-indigo-500 flex items-center gap-1.5"><i data-lucide="upload" class="w-3.5 h-3.5"></i> Tải CCCD mặt trước</button>
+                            <button onclick="simulateUpload('ekycBack')" id="btn-up-ekycBack" class="px-3 py-2 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs font-semibold hover:border-indigo-500 flex items-center gap-1.5"><i data-lucide="upload" class="w-3.5 h-3.5"></i> Tải CCCD mặt sau</button>
+                            <button onclick="simulateUpload('ekycSelfie')" id="btn-up-ekycSelfie" class="px-3 py-2 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs font-semibold hover:border-indigo-500 flex items-center gap-1.5"><i data-lucide="camera" class="w-3.5 h-3.5"></i> Ảnh chân dung</button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Education & Certs -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-soft">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display font-bold text-base flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-600 text-xs font-bold flex items-center justify-center">2</span>
+                                Học vấn, Bằng cấp & Thành tích (Bắt buộc)
+                            </h3>
+                            <span id="chk-edu-badge" class="text-xs font-bold text-emerald-600">Đã hoàn tất</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                            <input id="tp-uni" oninput="updateTutorProfileState()" type="text" value="ĐH Bách Khoa Hà Nội — Toán ứng dụng" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                            <input id="tp-exp" oninput="updateTutorProfileState()" type="text" value="5 năm kinh nghiệm ôn thi vào 10 Chuyên" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                        </div>
+                        <button onclick="simulateUpload('degree')" id="btn-up-degree" class="px-3 py-2 rounded-xl border border-dashed border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 text-xs font-semibold flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Đã tải lên: Bang_ThacSi_Toan.pdf</button>
+                    </div>
+
+                    <!-- 3. Teaching Method -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-soft">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display font-bold text-base flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-600 text-xs font-bold flex items-center justify-center">3</span>
+                                Chuyên môn & Phương pháp giảng dạy (Bắt buộc)
+                            </h3>
+                            <span id="chk-method-badge" class="text-xs font-bold text-emerald-600">Đã hoàn tất</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                            <input id="tp-headline" oninput="updateTutorProfileState()" type="text" value="ThS. Toán Bách Khoa — Chuyên luyện thi vào 10 từ bản chất" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                            <input id="tp-rate" oninput="updateTutorProfileState()" type="number" value="240000" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm" placeholder="Học phí/giờ (VNĐ)">
+                        </div>
+                        <textarea id="tp-bio" oninput="updateTutorProfileState()" rows="3" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">Phương pháp dạy đi từ gốc rễ tư duy, giúp học sinh tự tìm ra lời giải thay vì học thuộc dạng bài. Cam kết theo sát tiến độ từng tuần.</textarea>
+                    </div>
+
+                    <!-- 4. Video & Sample Lesson -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-soft">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display font-bold text-base flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-600 text-xs font-bold flex items-center justify-center">4</span>
+                                Video Giới thiệu & Giáo án mẫu (Khuyến nghị mạnh)
+                            </h3>
+                            <span id="chk-media-badge" class="text-xs font-bold text-slate-400">Tùy chọn</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="simulateUpload('video')" id="btn-up-video" class="px-3 py-2 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs font-semibold hover:border-indigo-500 flex items-center gap-1.5"><i data-lucide="video" class="w-3.5 h-3.5"></i> Tải Video giới thiệu (1-2p)</button>
+                            <button onclick="simulateUpload('lessonPlan')" id="btn-up-lessonPlan" class="px-3 py-2 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs font-semibold hover:border-indigo-500 flex items-center gap-1.5"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> Tải Giáo án / Phiếu bài tập mẫu</button>
+                        </div>
+                    </div>
+
+                    <!-- 5. Policy & Availability -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-soft">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display font-bold text-base flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-600 text-xs font-bold flex items-center justify-center">5</span>
+                                Chính sách lớp học & Quy tắc sư phạm (Bắt buộc)
+                            </h3>
+                            <span id="chk-policy-badge" class="text-xs font-bold text-emerald-600">Đã đồng ý</span>
+                        </div>
+                        <label class="flex items-center gap-2.5 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
+                            <input id="tp-policy" type="checkbox" checked onchange="updateTutorProfileState()" class="w-4 h-4 accent-indigo-600 rounded">
+                            <span>Tôi cam kết tuân thủ Quy tắc ứng xử sư phạm của EduMatch AI, đúng giờ và bảo mật thông tin học sinh.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Right: AI Profile Reviewer (4 cols) -->
+                <div class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-soft sticky top-20">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 flex items-center justify-center"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
+                        <div>
+                            <h3 class="font-display font-bold text-base">AI Đánh giá & Tối ưu Hồ sơ</h3>
+                            <p class="text-[11px] text-slate-500">Tăng tỷ lệ phụ huynh đặt học thử</p>
+                        </div>
+                    </div>
+                    <button id="btn-ai-review-prof" onclick="reviewTutorProfileWithAI()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs mb-4 flex items-center justify-center gap-1.5">
+                        <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Chấm điểm & Gợi ý sửa bằng AI
+                    </button>
+                    <div id="ai-prof-feedback" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Nhấn nút trên để AI phân tích tiêu đề, đoạn giới thiệu và đề xuất cách viết thu hút học sinh hơn.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TUTOR VIEW 3: THU NHẬP & LỊCH DẠY                            -->
+        <!-- ============================================================ -->
+        <section id="view-tutor-income" class="view-section hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+            <div class="mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Income & Availability</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-0.5">Ước tính Thu nhập & Ma trận Lịch rảnh</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Income Estimator -->
+                <div class="lg:col-span-5 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
+                    <h3 class="font-display font-bold text-lg mb-1">Công cụ ước tính thu nhập</h3>
+                    <p class="text-xs text-slate-500 mb-5">Đã trừ 12% phí nền tảng EduMatch AI.</p>
+                    <div class="space-y-5 mb-6">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5"><span>Số giờ dạy / tuần</span><strong id="est-hours-label" class="text-indigo-600">14 giờ</strong></div>
+                            <input id="est-hours" type="range" min="4" max="35" value="14" oninput="updateIncomeEstimator()" class="w-full">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5"><span>Học phí / giờ</span><strong id="est-rate-label" class="text-indigo-600">250.000đ</strong></div>
+                            <input id="est-rate" type="range" min="150000" max="500000" step="10000" value="250000" oninput="updateIncomeEstimator()" class="w-full">
+                        </div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900 text-center">
+                        <div class="text-[11px] font-bold uppercase text-slate-500">Thực nhận dự kiến / tháng</div>
+                        <div id="est-result" class="font-display font-extrabold text-3xl text-indigo-600 dark:text-indigo-400 mt-1">12.320.000đ</div>
+                    </div>
+                </div>
+
+                <!-- Weekly Availability Matrix -->
+                <div class="lg:col-span-7 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-display font-bold text-lg">Ma trận Lịch rảnh nhận lớp</h3>
+                            <p class="text-xs text-slate-500">Bấm vào từng ô để bật/tắt khung giờ mở cho học sinh đặt lịch.</p>
+                        </div>
+                        <button onclick="showToast('Đã lưu ma trận lịch rảnh thành công!')" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Lưu lịch</button>
+                    </div>
+                    <div id="availability-matrix" class="overflow-x-auto"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- 1. TUTOR DETAIL & BOOKING MODAL -->
+    <div id="tutor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-4xl max-h-[90vh] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-950/50">
+                <div class="flex items-center gap-3">
+                    <div id="modal-avatar" class="w-11 h-11 rounded-2xl overflow-hidden shrink-0"></div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 id="modal-name" class="font-display font-bold text-base text-slate-900 dark:text-white"></h3>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold">Verified</span>
+                        </div>
+                        <p id="modal-headline" class="text-xs text-slate-500"></p>
+                    </div>
+                </div>
+                <button onclick="closeModal('tutor-modal')" class="p-2 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/60 dark:border-indigo-800">
+                        <div class="flex justify-between text-xs font-bold mb-2"><span class="text-indigo-700 dark:text-indigo-300">Độ tương thích AI</span><span id="modal-match-score" class="text-emerald-600"></span></div>
+                        <p id="modal-bio" class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold uppercase text-slate-400 mb-2">Học vấn & Thành tích</h4>
+                        <ul id="modal-creds" class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300"></ul>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 bg-slate-50 dark:bg-slate-950/70 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 h-fit">
+                    <div class="flex items-baseline justify-between mb-3">
+                        <span id="modal-price" class="font-display font-extrabold text-xl"></span>
+                        <span class="text-xs font-semibold text-emerald-600">Học thử 30p miễn phí</span>
+                    </div>
+                    <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1.5">Chọn khung giờ tuần này</label>
+                    <div id="modal-slots" class="grid grid-cols-2 gap-2 mb-3"></div>
+                    <input id="booking-student-name" type="text" placeholder="Tên học sinh (VD: Minh Anh - Lớp 9)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs mb-2">
+                    <input id="booking-note" type="text" placeholder="Mục tiêu / Ghi chú cho gia sư..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs mb-3">
+                    <button onclick="confirmBooking()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md">Xác nhận đặt lịch học thử</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. AI MATCHER 3-STEP MODAL -->
+    <div id="matcher-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display font-bold text-lg flex items-center gap-2"><i data-lucide="wand-2" class="w-5 h-5 text-indigo-600"></i> Trình ghép đôi AI 3 bước</h3>
+                <button onclick="closeModal('matcher-modal')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1.5">1. Chọn môn học cần tìm</label>
+                    <select id="wiz-subj" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                        <option value="Toán">Toán học</option>
+                        <option value="Tiếng Anh">Tiếng Anh / IELTS</option>
+                        <option value="Vật lý">Vật lý</option>
+                        <option value="Hóa học">Hóa học</option>
+                        <option value="Lập trình">Lập trình</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1.5">2. Phong cách dạy ưu tiên</label>
+                    <select id="wiz-style" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                        <option value="Hiểu sâu bản chất">Hiểu sâu bản chất</option>
+                        <option value="Lấy lại gốc từ đầu">Lấy lại gốc từ đầu</option>
+                        <option value="Luyện đề thực chiến">Luyện đề thực chiến</option>
+                        <option value="Tương tác trực quan">Tương tác trực quan</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1.5">3. Ngân sách tối đa / giờ: <span id="wiz-b-lbl" class="text-indigo-600">260.000đ</span></label>
+                    <input id="wiz-b" type="range" min="180000" max="400000" step="10000" value="260000" oninput="document.getElementById('wiz-b-lbl').innerText = Number(this.value).toLocaleString('vi-VN')+'đ'" class="w-full">
+                </div>
+                <button onclick="runMatcherModal()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Lọc Top gia sư tương thích nhất</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. MATERIAL DETAIL & AI STUDY ASSISTANT MODAL -->
+    <div id="material-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-2xl max-h-[90vh] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                    <span id="mat-m-meta" class="text-[11px] font-bold uppercase text-indigo-600"></span>
+                    <h3 id="mat-m-title" class="font-display font-bold text-lg"></h3>
+                </div>
+                <button onclick="closeModal('material-modal')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4 text-sm">
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                    <div class="text-xs font-bold text-slate-400 uppercase mb-1">Nội dung / Ghi chú tài liệu</div>
+                    <p id="mat-m-content" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="aiSummarizeMaterial()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI Tóm tắt trọng tâm</button>
+                    <button onclick="aiQuizMaterial()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="help-circle" class="w-3.5 h-3.5"></i> AI Tạo 3 câu hỏi ôn tập</button>
+                </div>
+                <div id="mat-ai-output" class="hidden p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800 text-xs space-y-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. ADD MATERIAL MODAL -->
+    <div id="add-material-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display font-bold text-lg">Thêm học liệu mới</h3>
+                <button onclick="closeModal('add-material-modal')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="saveNewMaterial(event)" class="space-y-3">
+                <input id="nm-title" required type="text" placeholder="Tên học liệu (VD: Chuyên đề Bất đẳng thức Cô-si)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                    <select id="nm-subject" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                        <option>Toán</option><option>Vật lý</option><option>Hóa học</option><option>Tiếng Anh</option><option>Lập trình</option>
+                    </select>
+                    <select id="nm-type" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                        <option>PDF/Giáo án</option><option>Phiếu bài tập</option><option>Video buổi học</option><option>Ghi chú AI</option>
+                    </select>
+                </div>
+                <textarea id="nm-content" rows="3" placeholder="Mô tả nội dung hoặc dán ghi chú trọng tâm để AI hỗ trợ tóm tắt..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm"></textarea>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">Lưu vào kho học liệu</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. ADD SCHEDULE SESSION MODAL -->
+    <div id="add-session-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display font-bold text-lg">Thêm phiên học vào lịch tuần</h3>
+                <button onclick="closeModal('add-session-modal')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="saveNewSession(event)" class="space-y-3">
+                <input id="ns-title" required type="text" placeholder="Nội dung (VD: Tự luyện 5 bài Hệ thức Vi-ét)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                    <select id="ns-day" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                        <option value="T2">Thứ 2</option><option value="T3">Thứ 3</option><option value="T4">Thứ 4</option><option value="T5">Thứ 5</option><option value="T6">Thứ 6</option><option value="T7">Thứ 7</option><option value="CN">Chủ nhật</option>
+                    </select>
+                    <input id="ns-time" required type="text" value="20:00 - 21:00" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                </div>
+                <select id="ns-cat" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                    <option value="self">Tự học / Làm bài tập</option>
+                    <option value="tutor">Buổi học 1-1 với Gia sư</option>
+                    <option value="exam">Kiểm tra / Ôn thi</option>
+                </select>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">Thêm vào thời khóa biểu</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 6. STUDENT 360° WORKSPACE MODAL (FOR TUTOR) -->
+    <div id="student-360-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-3xl max-h-[90vh] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-950/50">
+                <div>
+                    <h3 id="s360-name" class="font-display font-bold text-lg"></h3>
+                    <p id="s360-sub" class="text-xs text-slate-500"></p>
+                </div>
+                <button onclick="closeModal('student-360-modal')" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="px-6 pt-3 border-b border-slate-200 dark:border-slate-800 flex gap-5 text-xs font-bold">
+                <button onclick="switchS360Tab('overview')" id="s360-t-overview" class="pb-2.5 border-b-2 border-indigo-600 text-indigo-600">Tổng quan & Khảo sát</button>
+                <button onclick="switchS360Tab('logs')" id="s360-t-logs" class="pb-2.5 border-b-2 border-transparent text-slate-500">Nhật ký & AI Báo cáo</button>
+                <button onclick="switchS360Tab('assign')" id="s360-t-assign" class="pb-2.5 border-b-2 border-transparent text-slate-500">Giao Học liệu / Bài tập</button>
+            </div>
+            <div class="p-6 overflow-y-auto flex-1 text-sm">
+                <!-- Tab 1: Overview -->
+                <div id="s360-p-overview" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900">
+                            <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300 mb-1">Phong cách học tập (Learner DNA)</div>
+                            <p id="s360-style" class="text-xs text-slate-700 dark:text-slate-300"></p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900">
+                            <div class="text-xs font-bold text-amber-700 dark:text-amber-400 mb-1">Lỗ hổng kiến thức (Error Log)</div>
+                            <p id="s360-gaps" class="text-xs text-slate-700 dark:text-slate-300"></p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Tab 2: Logs & AI Report -->
+                <div id="s360-p-logs" class="hidden space-y-4">
+                    <div id="s360-logs-list" class="space-y-2.5"></div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+                        <div class="text-xs font-bold">Ghi nhận xét buổi học mới</div>
+                        <input id="s360-new-topic" type="text" placeholder="Chủ đề vừa dạy (VD: Hệ thức Vi-ét nâng cao)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs">
+                        <textarea id="s360-new-note" rows="2" placeholder="Điểm mạnh, lỗi sai hay gặp của học sinh..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs"></textarea>
+                        <div class="flex gap-2">
+                            <button onclick="saveSessionLog()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Lưu nhật ký</button>
+                            <button onclick="aiDraftParentReport()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI Soạn báo cáo gửi phụ huynh</button>
+                        </div>
+                        <div id="s360-ai-draft" class="hidden p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line"></div>
+                    </div>
+                </div>
+                <!-- Tab 3: Assign Material (Syncs to Student!) -->
+                <div id="s360-p-assign" class="hidden space-y-3">
+                    <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 text-xs text-emerald-800 dark:text-emerald-300">
+                        Học liệu bạn giao ở đây sẽ <strong>tự động đồng bộ ngay lập tức</strong> sang kho <strong>Học liệu</strong> của Học sinh kèm nhãn <strong>Gia sư giao</strong>!
+                    </div>
+                    <form onsubmit="assignMaterialToStudent(event)" class="space-y-3">
+                        <input id="asg-title" required type="text" placeholder="Tên bài tập / giáo án (VD: Phiếu 10 câu biện luận tham số m)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                        <div class="grid grid-cols-2 gap-3">
+                            <select id="asg-type" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                                <option>Phiếu bài tập</option><option>PDF/Giáo án</option><option>Video buổi học</option>
+                            </select>
+                            <input id="asg-due" type="text" value="Hạn: Thứ 6 tuần này" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                        </div>
+                        <textarea id="asg-note" rows="2" placeholder="Hướng dẫn làm bài cho học sinh..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm"></textarea>
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Giao bài cho học sinh ngay</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. AI SESSION REPORT MODAL -->
+    <div id="report-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-gradient-to-r from-indigo-600 to-violet-600 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="font-display font-bold text-base">Báo cáo AI sau buổi học #12</h3>
+                    <p class="text-xs text-indigo-100">Toán 9 Ôn thi vào 10 · ThS. Nguyễn Minh Quân</p>
+                </div>
+                <button onclick="closeModal('report-modal')" class="p-1.5 rounded-lg hover:bg-white/20"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="p-6 space-y-4 text-xs sm:text-sm">
+                <p class="text-slate-700 dark:text-slate-300 leading-relaxed">Học sinh đã hoàn thành chuyên đề <strong>Hệ thức Vi-ét</strong>. Tốc độ biến đổi biểu thức tăng 25%. Cần chú ý đặt điều kiện Δ ≥ 0 trước khi tìm tham số m.</p>
+                <div class="space-y-2 text-xs">
+                    <div class="flex justify-between"><span>Giải PT bậc 2 & Delta</span><strong class="text-emerald-600">95%</strong></div>
+                    <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full"><div class="h-full bg-emerald-500 rounded-full" style="width:95%"></div></div>
+                    <div class="flex justify-between"><span>Biện luận tham số m</span><strong class="text-amber-500">65% (Cần luyện thêm)</strong></div>
+                    <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full"><div class="h-full bg-amber-500 rounded-full" style="width:65%"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xl text-xs sm:text-sm font-semibold">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0"></i>
+        <span id="toast-msg"></span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        const STORAGE_KEY = 'edumatch_ai_mvp_v2';
+        const apiKey = ""; // Canvas runtime auto-injects Gemini API key
+
+        function createAvatarSVG(initials, c1, c2) {
+            return `<svg viewBox="0 0 80 80" class="w-full h-full"><defs><linearGradient id="g-${initials}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="80" height="80" rx="20" fill="url(#g-${initials})"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="26">${initials}</text></svg>`;
+        }
+
+        // --- DEFAULT SEED DATA ---
+        const tutorsData = [
+            { id: 1, name: "ThS. Nguyễn Minh Quân", initials: "MQ", colors: ["#4F46E5", "#7C3AED"], headline: "Cựu SV ĐH Bách Khoa HN · Giải Nhì HSG Quốc gia Toán", subject: "Toán", tags: ["Toán 9 Ôn chuyên", "Hiểu sâu bản chất"], style: "Hiểu sâu bản chất", format: ["Online 1-1", "Trực tiếp"], price: 240000, rating: 4.98, sessions: 420, aiMatch: 97, nextSlot: "T3 · 19:30", slots: ["T3 19:30", "T5 19:30", "T7 09:00", "CN 15:00"], bio: "5 năm luyện thi Toán vào 10 chuyên & THPT QG. Dạy từ bản chất tư duy.", creds: ["Thạc sĩ Toán ứng dụng — ĐH Bách Khoa HN", "Giải Nhì HSG Quốc gia Toán"] },
+            { id: 2, name: "Trần Thảo Vy", initials: "TV", colors: ["#059669", "#10B981"], headline: "IELTS 8.5 Overall · Cử nhân ĐH Ngoại Thương (FTU)", subject: "Tiếng Anh", tags: ["IELTS Writing 7.5+", "Tương tác trực quan"], style: "Tương tác trực quan", format: ["Online 1-1"], price: 280000, rating: 4.95, sessions: 315, aiMatch: 95, nextSlot: "T4 · 20:00", slots: ["T2 20:00", "T4 20:00", "T6 19:30"], bio: "Chuyên luyện IELTS Speaking (8.5) & Writing (8.0), chấm chữa chi tiết từng câu.", creds: ["IELTS 8.5 Overall · TESOL", "Cử nhân Kinh tế Đối ngoại FTU"] },
+            { id: 3, name: "Lê Hoàng Phúc", initials: "HP", colors: ["#2563EB", "#06B6D4"], headline: "Thủ khoa ĐH Sư Phạm · Chuyên Vật lý đại cương & THPT", subject: "Vật lý", tags: ["Vật lý / Điện từ", "Lấy lại gốc từ đầu"], style: "Lấy lại gốc từ đầu", format: ["Online 1-1", "Trực tiếp"], price: 200000, rating: 4.92, sessions: 280, aiMatch: 93, nextSlot: "T3 · 20:00", slots: ["T3 20:00", "T5 20:00", "CN 09:30"], bio: "Kết hợp mô phỏng trực quan giúp hiểu sâu Điện từ & Cơ học, không học vẹt công thức.", creds: ["Thủ khoa Sư phạm Vật lý", "4 năm kinh nghiệm dạy 1-1"] },
+            { id: 4, name: "Phạm Khánh Linh", initials: "KL", colors: ["#D97706", "#F59E0B"], headline: "SV xuất sắc ĐH KHTN · Hóa học căn bản đến nâng cao", subject: "Hóa học", tags: ["Hóa THPT", "Luyện đề thực chiến"], style: "Luyện đề thực chiến", format: ["Online 1-1", "Trực tiếp"], price: 190000, rating: 4.89, sessions: 190, aiMatch: 90, nextSlot: "T4 · 19:00", slots: ["T2 19:00", "T4 19:00", "CN 19:00"], bio: "Chuyên các kỹ thuật bảo toàn electron, quy đổi và giải nhanh trắc nghiệm.", creds: ["Giải Nhất HSG Hóa cấp Tỉnh", "GPA 3.85/4.0 ĐH KHTN"] },
+            { id: 5, name: "KS. Đặng Quốc Bảo", initials: "QB", colors: ["#0F172A", "#4F46E5"], headline: "Senior Software Engineer · Mentor Python & Thuật toán", subject: "Lập trình", tags: ["Python cơ bản", "Tương tác trực quan"], style: "Tương tác trực quan", format: ["Online 1-1"], price: 300000, rating: 4.96, sessions: 165, aiMatch: 92, nextSlot: "T7 · 10:00", slots: ["T3 20:30", "T7 10:00", "CN 10:00"], bio: "Hướng dẫn lập trình Python và xây dựng dự án thực tế cho học sinh THCS/THPT.", creds: ["Kỹ sư CNTT ĐH Công nghệ", "6 năm kinh nghiệm phần mềm & AI"] },
+            { id: 6, name: "Vũ Thị Mai Anh", initials: "MA", colors: ["#DB2777", "#9333EA"], headline: "Giáo viên Toán THCS · 7 năm ôn thi vào 10 công lập", subject: "Toán", tags: ["Toán 8-9", "Lấy lại gốc từ đầu"], style: "Lấy lại gốc từ đầu", format: ["Online 1-1", "Trực tiếp"], price: 220000, rating: 4.94, sessions: 510, aiMatch: 94, nextSlot: "T2 · 19:30", slots: ["T2 19:30", "T4 19:30", "T6 19:30"], bio: "Kèm sát học sinh trung bình - khá, chấm chữa chi tiết từng bước trình bày.", creds: ["Cử nhân Sư phạm Toán ĐH Sư Phạm HN", "7 năm kinh nghiệm giảng dạy"] },
+            { id: 7, name: "Nguyễn Đức Anh", initials: "DA", colors: ["#0D9488", "#0284C7"], headline: "IELTS 8.0 · Tiếng Anh Giao tiếp & Ngữ pháp THPT", subject: "Tiếng Anh", tags: ["Tiếng Anh THPT", "Luyện đề thực chiến"], style: "Luyện đề thực chiến", format: ["Online 1-1", "Trực tiếp"], price: 210000, rating: 4.88, sessions: 230, aiMatch: 89, nextSlot: "T5 · 19:00", slots: ["T3 19:00", "T5 19:00", "CN 16:00"], bio: "Tối ưu điểm đọc hiểu, ngữ pháp THPT và rèn phát âm chuẩn.", creds: ["IELTS 8.0 Overall", "Cử nhân Ngôn ngữ Anh"] },
+            { id: 8, name: "TS. Phan Thanh Tùng", initials: "TT", colors: ["#4338CA", "#1E293B"], headline: "Giảng viên Toán · Luyện ĐGNL & Toán 12 nâng cao", subject: "Toán", tags: ["Toán 12 / ĐGNL", "Hiểu sâu bản chất"], style: "Hiểu sâu bản chất", format: ["Online 1-1"], price: 350000, rating: 4.99, sessions: 390, aiMatch: 91, nextSlot: "T6 · 20:00", slots: ["T4 20:30", "T6 20:00", "CN 20:00"], bio: "Hệ thống hóa tư duy hàm số, tích phân và hình học Oxyz mục tiêu 9+.", creds: ["Tiến sĩ Toán học", "Tác giả 3 đầu sách luyện thi"] }
+        ];
+
+        function getDefaultState() {
+            return {
+                role: 'student',
+                view: 'student-home',
+                studyHours: 8.5,
+                notifications: [
+                    { id: 1, text: "ThS. Nguyễn Minh Quân vừa giao phiếu bài tập Hệ thức Vi-ét.", time: "10 phút trước" },
+                    { id: 2, text: "Báo cáo AI buổi học #12 đã sẵn sàng để xem.", time: "Hôm qua" }
+                ],
+                materials: [
+                    { id: 'm1', title: "Phiếu 15 bài tập Hệ thức Vi-ét & Tham số m", subject: "Toán", type: "Phiếu bài tập", source: "Gia sư giao", sender: "ThS. Nguyễn Minh Quân", date: "Hôm nay", due: "Hạn: T6 tuần này", status: "Đang học", content: "Tập trung các dạng biểu thức không đối xứng, tìm điều kiện Delta >= 0 trước khi áp dụng định lý Vi-ét. Làm kỹ câu 8 đến 15." },
+                    { id: 'm2', title: "Giáo án Tóm tắt Điện từ trường & Cảm ứng điện từ", subject: "Vật lý", type: "PDF/Giáo án", source: "Gia sư giao", sender: "Lê Hoàng Phúc", date: "2 ngày trước", due: "", status: "Hoàn thành", content: "Tổng hợp quy tắc bàn tay trái, bàn tay phải, định luật Lenz và công thức suất điện động cảm ứng." },
+                    { id: 'm3', title: "IELTS Writing Task 2 — Cấu trúc bài Opinion Band 7.5+", subject: "Tiếng Anh", type: "Ghi chú AI", source: "Tự tải lên", sender: "Cá nhân", date: "3 ngày trước", due: "", status: "Chưa học", content: "Cách triển khai luận điểm PEEL (Point - Explain - Example - Link) và bộ từ vựng học thuật chủ đề Giáo dục & Công nghệ." }
+                ],
+                schedule: [
+                    { id: 's1', day: 'T2', time: '19:30 - 20:30', title: 'Tự ôn Hệ thức Vi-ét', cat: 'self' },
+                    { id: 's2', day: 'T3', time: '19:30 - 21:00', title: 'Học 1-1: ThS. Minh Quân (Toán)', cat: 'tutor', hasReport: true },
+                    { id: 's3', day: 'T4', time: '20:00 - 21:00', title: 'Luyện Writing Task 2', cat: 'self' },
+                    { id: 's4', day: 'T5', time: '19:30 - 21:00', title: 'Học 1-1: ThS. Minh Quân (Toán)', cat: 'tutor' },
+                    { id: 's5', day: 'T7', time: '09:00 - 10:30', title: 'Thi thử đề Toán vào 10 (Bấm giờ)', cat: 'exam' }
+                ],
+                tasks: [
+                    { id: 't1', title: "Hoàn thành 5 câu biện luận tham số m", priority: "Cao", done: false },
+                    { id: 't2', title: "Xem lại ghi chú bài Điện từ trường", priority: "Trung bình", done: true },
+                    { id: 't3', title: "Viết 1 đoạn Body IELTS Task 2", priority: "Cao", done: false },
+                    { id: 't4', title: "Làm khảo sát năng lực AI đầu tháng", priority: "Thấp", done: true }
+                ],
+                pendingRequests: [
+                    { id: 'req1', studentName: "Trần Gia Bảo (Lớp 9)", subject: "Toán 9 Ôn chuyên", slot: "T7 · 09:00", note: "Muốn test thử năng lực hình học đường tròn" }
+                ],
+                crmStudents: [
+                    { id: 'st1', name: "Nguyễn Minh Anh", grade: "Lớp 9 · Toán", goal: "8.75+ vào 10 Chuyên", progress: 72, nextSession: "T5 · 19:30", remaining: 8, status: "Đang học", style: "Tư duy bản chất, thích chứng minh gốc rễ", gaps: "Hay quên điều kiện Δ ≥ 0, tốc độ làm hình học còn chậm", logs: [{ date: "T3 tuần này", topic: "Hệ thức Vi-ét", note: "Hiểu nhanh phần cơ bản, cần rèn thêm bài chứa căn." }] },
+                    { id: 'st2', name: "Lê Hoàng Nam", grade: "Lớp 11 · Toán", goal: "Cải thiện từ 6.5 -> 8.0", progress: 45, nextSession: "T6 · 19:30", remaining: 5, status: "Cần chú ý", style: "Trực quan hình ảnh, cần nhiều ví dụ minh họa", gaps: "Hổng kiến thức lượng giác lớp 10", logs: [{ date: "Tuần trước", topic: "Đạo hàm cơ bản", note: "Cần làm thêm bài tập tính đạo hàm hàm hợp." }] }
+                ],
+                tutorProfile: {
+                    uploads: { ekycFront: false, ekycBack: false, ekycSelfie: false, degree: true, video: false, lessonPlan: false },
+                    status: 'draft', // draft | pending | verified
+                    availability: { T2: [0,0,1], T3: [0,0,1], T4: [0,0,1], T5: [0,0,1], T6: [0,0,1], T7: [1,1,0], CN: [1,0,1] }
+                }
+            };
+        }
+
+        let appState = loadState();
+        let activeTutor = null, selectedSlot = null, activeMaterialId = null, activeStudentId = null;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {}
+            return getDefaultState();
+        }
+        function saveState() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+        }
+        function resetDemoData() {
+            appState = getDefaultState();
+            saveState();
+            renderAll();
+            showToast("Đã khôi phục toàn bộ dữ liệu mẫu ban đầu!");
+        }
+
+        // --- NAVIGATION & ROLE SWITCHER ---
+        const navMenus = {
+            student: [
+                { id: 'student-home', label: 'Tìm Gia sư', icon: 'search' },
+                { id: 'student-survey', label: 'Khảo sát AI', icon: 'radar' },
+                { id: 'student-materials', label: 'Học liệu', icon: 'folder-open' },
+                { id: 'student-schedule', label: 'Thời gian & Lịch học', icon: 'calendar-clock' },
+                { id: 'student-advisor', label: 'Cố vấn AI', icon: 'sparkles' }
+            ],
+            tutor: [
+                { id: 'tutor-students', label: 'Quản lý Học sinh', icon: 'users' },
+                { id: 'tutor-profile', label: 'Hồ sơ & Xác minh', icon: 'shield-check' },
+                { id: 'tutor-income', label: 'Thu nhập & Lịch dạy', icon: 'wallet' }
+            ]
+        };
+
+        function switchRole(role) {
+            appState.role = role;
+            appState.view = role === 'student' ? 'student-home' : 'tutor-students';
+            saveState();
+            renderNavbar();
+            switchView(appState.view);
+            showToast(role === 'student' ? "Đã chuyển sang không gian Học sinh" : "Đã chuyển sang không gian Gia sư");
+        }
+
+        function goHomeForRole() {
+            switchView(appState.role === 'student' ? 'student-home' : 'tutor-students');
+        }
+
+        function renderNavbar() {
+            const isStu = appState.role === 'student';
+            document.getElementById('role-btn-student').className = isStu ? 'px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm' : 'px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-900 dark:hover:text-white';
+            document.getElementById('role-btn-tutor').className = !isStu ? 'px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm' : 'px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-900 dark:hover:text-white';
+
+            const items = navMenus[appState.role];
+            document.getElementById('desktop-nav').innerHTML = items.map(it => `
+                <button onclick="switchView('${it.id}')" id="nav-${it.id}" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap">
+                    <i data-lucide="${it.icon}" class="w-3.5 h-3.5"></i> ${it.label}
+                </button>
+            `).join('');
+
+            document.getElementById('mobile-menu').innerHTML = items.map(it => `
+                <button onclick="switchView('${it.id}'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900 flex items-center gap-2">
+                    <i data-lucide="${it.icon}" class="w-4 h-4 text-indigo-600"></i> ${it.label}
+                </button>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function switchView(viewId) {
+            appState.view = viewId;
+            saveState();
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`view-${viewId}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-indigo-600', 'dark:text-indigo-400', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'dark:text-slate-300');
+            });
+            const activeBtn = document.getElementById(`nav-${viewId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-white', 'dark:bg-slate-800', 'text-indigo-600', 'dark:text-indigo-400', 'shadow-sm');
+                activeBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+            }
+
+            if (viewId === 'student-survey') updateSurveyLive();
+            if (viewId === 'student-materials') renderMaterials();
+            if (viewId === 'student-schedule') renderScheduleWorkspace();
+            if (viewId === 'tutor-students') renderTutorCRM();
+            if (viewId === 'tutor-profile') updateTutorProfileState();
+            if (viewId === 'tutor-income') { updateIncomeEstimator(); renderAvailabilityMatrix(); }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function toggleTheme() { document.documentElement.classList.toggle('dark'); }
+        function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+        function closeModal(id) { const m = document.getElementById(id); m.classList.add('hidden'); m.classList.remove('flex'); }
+        function openModal(id) { const m = document.getElementById(id); m.classList.remove('hidden'); m.classList.add('flex'); lucide.createIcons(); }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            t.classList.remove('hidden'); t.classList.add('flex');
+            setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 3200);
+        }
+
+        function addNotification(text) {
+            appState.notifications.unshift({ id: Date.now(), text, time: "Vừa xong" });
+            saveState();
+            renderNotifications();
+        }
+        function renderNotifications() {
+            const b = document.getElementById('notif-badge');
+            b.innerText = appState.notifications.length;
+            b.classList.toggle('hidden', appState.notifications.length === 0);
+            document.getElementById('notif-list').innerHTML = appState.notifications.length ? appState.notifications.map(n => `
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
+                    <div class="text-slate-800 dark:text-slate-200">${n.text}</div>
+                    <div class="text-[10px] text-slate-400 mt-1">${n.time}</div>
+                </div>
+            `).join('') : '<div class="text-center py-4 text-slate-400">Không có thông báo mới</div>';
+        }
+        function toggleNotifications() { document.getElementById('notif-dropdown').classList.toggle('hidden'); }
+        function clearNotifications() { appState.notifications = []; saveState(); renderNotifications(); toggleNotifications(); }
+
+        // --- GEMINI API HELPER WITH SMART FALLBACK ---
+        async function callGemini(prompt, systemInstruction, isJson = false) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const payload = { contents: [{ parts: [{ text: prompt }] }], systemInstruction: { parts: [{ text: systemInstruction }] } };
+            if (isJson) payload.generationConfig = { responseMimeType: "application/json" };
+            try {
+                const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                if (!res.ok) return null;
+                const data = await res.json();
+                return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+            } catch (e) { return null; }
+        }
+
+        // --- MARKETPLACE & BOOKING ---
+        function updatePriceLabel() {
+            document.getElementById('price-filter-label').innerText = Number(document.getElementById('filter-price').value).toLocaleString('vi-VN') + 'đ/h';
+        }
+        function applyQuickChip(text) { document.getElementById('ai-smart-search').value = text; runSmartSearch(); }
+        function runSmartSearch() {
+            const q = document.getElementById('ai-smart-search').value.trim().toLowerCase();
+            if (!q) return showToast("Nhập nhu cầu học tập để AI phân tích!");
+            let subj = 'all';
+            if (q.includes('toán')) subj = 'Toán';
+            else if (q.includes('ielts') || q.includes('anh')) subj = 'Tiếng Anh';
+            else if (q.includes('lý') || q.includes('điện')) subj = 'Vật lý';
+            else if (q.includes('hóa')) subj = 'Hóa học';
+            else if (q.includes('python') || q.includes('lập trình')) subj = 'Lập trình';
+            let budget = 400000;
+            const m = q.match(/(\d{3})k/);
+            if (m) budget = parseInt(m[1]) * 1000;
+
+            tutorsData.forEach(t => {
+                let s = 79;
+                if (subj !== 'all' && t.subject === subj) s += 14;
+                if (t.price <= budget) s += 4;
+                if (q.includes('bản chất') && t.style.includes('bản chất')) s += 2;
+                t.aiMatch = Math.min(99, s);
+            });
+            document.getElementById('filter-subject').value = subj;
+            document.getElementById('filter-price').value = budget;
+            updatePriceLabel();
+            document.getElementById('ai-reasoning-text').innerHTML = `AI nhận diện môn <strong>${subj === 'all' ? 'Đa môn' : subj}</strong>, ngân sách tối đa <strong>${budget.toLocaleString('vi-VN')}đ/h</strong> và đã cập nhật điểm tương thích <strong>% Match</strong> cho từng gia sư.`;
+            document.getElementById('ai-reasoning-banner').classList.remove('hidden');
+            renderTutors();
+            document.getElementById('marketplace-section').scrollIntoView({ behavior: 'smooth' });
+        }
+        function resetSmartSearch() {
+            document.getElementById('ai-smart-search').value = '';
+            document.getElementById('ai-reasoning-banner').classList.add('hidden');
+            document.getElementById('filter-subject').value = 'all';
+            document.getElementById('filter-price').value = 400000;
+            updatePriceLabel(); renderTutors();
+        }
+        function renderTutors() {
+            const subj = document.getElementById('filter-subject').value;
+            const maxP = Number(document.getElementById('filter-price').value);
+            const fmt = document.getElementById('filter-format').value;
+            const sort = document.getElementById('filter-sort').value;
+            let list = tutorsData.filter(t => (subj === 'all' || t.subject === subj) && t.price <= maxP && (fmt === 'all' || t.format.includes(fmt)));
+            if (sort === 'ai_match') list.sort((a, b) => b.aiMatch - a.aiMatch);
+            else if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+            else list.sort((a, b) => a.price - b.price);
+
+            document.getElementById('tutor-count').innerText = list.length;
+            document.getElementById('tutor-grid').innerHTML = list.map(t => `
+                <div onclick="openTutorModal(${t.id})" class="bento-card cursor-pointer bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-soft flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="w-12 h-12 rounded-2xl overflow-hidden shrink-0">${createAvatarSVG(t.initials, t.colors[0], t.colors[1])}</div>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400 text-xs font-extrabold">${t.aiMatch}% Match</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 mb-1">
+                            <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 truncate">${t.name}</h3>
+                            <i data-lucide="badge-check" class="w-4 h-4 text-indigo-500 shrink-0"></i>
+                        </div>
+                        <p class="text-xs text-slate-500 line-clamp-2 h-8 mb-3">${t.headline}</p>
+                        <div class="flex flex-wrap gap-1.5 mb-3">${t.tags.map(tg => `<span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-medium">${tg}</span>`).join('')}</div>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <div><span class="font-display font-extrabold text-base">${t.price.toLocaleString('vi-VN')}đ</span><span class="text-[11px] text-slate-400">/h</span></div>
+                        <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Đặt lịch →</span>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+        function openTutorModal(id) {
+            activeTutor = tutorsData.find(t => t.id === id);
+            selectedSlot = activeTutor.slots[0];
+            document.getElementById('modal-avatar').innerHTML = createAvatarSVG(activeTutor.initials, activeTutor.colors[0], activeTutor.colors[1]);
+            document.getElementById('modal-name').innerText = activeTutor.name;
+            document.getElementById('modal-headline').innerText = activeTutor.headline;
+            document.getElementById('modal-match-score').innerText = `${activeTutor.aiMatch}% Tương thích`;
+            document.getElementById('modal-bio').innerText = activeTutor.bio;
+            document.getElementById('modal-price').innerText = activeTutor.price.toLocaleString('vi-VN') + 'đ/h';
+            document.getElementById('modal-creds').innerHTML = activeTutor.creds.map(c => `<li class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i>${c}</li>`).join('');
+            renderModalSlots();
+            openModal('tutor-modal');
+        }
+        function renderModalSlots() {
+            document.getElementById('modal-slots').innerHTML = activeTutor.slots.map(s => `
+                <button onclick="selectedSlot='${s}'; renderModalSlots()" class="py-2 rounded-xl text-xs font-semibold border ${selectedSlot === s ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'}">${s}</button>
+            `).join('');
+        }
+        function confirmBooking() {
+            const stuName = document.getElementById('booking-student-name').value.trim() || "Minh Anh (Lớp 9)";
+            const note = document.getElementById('booking-note').value.trim() || "Học thử 30p miễn phí";
+            const day = selectedSlot.split(' ')[0] || 'T6';
+            // Sync to Student Schedule
+            appState.schedule.push({ id: 's-' + Date.now(), day, time: selectedSlot.split(' ')[1] || '19:30', title: `Học thử: ${activeTutor.name}`, cat: 'tutor' });
+            // Sync to Tutor Pending Requests
+            appState.pendingRequests.unshift({ id: 'req-' + Date.now(), studentName: stuName, subject: activeTutor.subject, slot: selectedSlot, note });
+            addNotification(`Đã đặt lịch học thử với ${activeTutor.name} (${selectedSlot}).`);
+            saveState();
+            closeModal('tutor-modal');
+            showToast(`Đặt lịch thành công! Đã đồng bộ vào Thời khóa biểu & Yêu cầu của Gia sư.`);
+        }
+        function openMatcherModal() { openModal('matcher-modal'); }
+        function runMatcherModal() {
+            const subj = document.getElementById('wiz-subj').value;
+            const budget = Number(document.getElementById('wiz-b').value);
+            document.getElementById('filter-subject').value = subj;
+            document.getElementById('filter-price').value = budget;
+            updatePriceLabel(); renderTutors();
+            closeModal('matcher-modal');
+            showToast(`Đã lọc Top gia sư môn ${subj} phù hợp ngân sách!`);
+        }
+
+        // --- STUDENT: SURVEY & RADAR CHART ---
+        function updateSurveyLive() {
+            const subj = document.getElementById('sv-subject').value;
+            const style = document.querySelector('input[name="sv-style"]:checked')?.value || 'Hiểu sâu bản chất';
+            const scores = [
+                Number(document.getElementById('sv-base').value),
+                Number(document.getElementById('sv-logic').value),
+                Number(document.getElementById('sv-speed').value),
+                Number(document.getElementById('sv-present').value)
+            ];
+            document.getElementById('sv-val-base').innerText = scores[0] + '/5';
+            document.getElementById('sv-val-logic').innerText = scores[1] + '/5';
+            document.getElementById('sv-val-speed').innerText = scores[2] + '/5';
+            document.getElementById('sv-val-present').innerText = scores[3] + '/5';
+
+            document.getElementById('dna-style-title').innerText = style;
+            document.getElementById('dna-subject-badge').innerText = subj;
+
+            const labels = ['Nền tảng', 'Tư duy khó', 'Tốc độ', 'Trình bày'];
+            const weak = labels.filter((_, i) => scores[i] <= 3);
+            document.getElementById('dna-gaps').innerText = weak.length ? `Cần ưu tiên cải thiện: ${weak.join(', ')}. Khuyến nghị luyện tập theo chu kỳ Pomodoro và chọn gia sư kèm sát.` : "Năng lực đồng đều xuất sắc! Sẵn sàng tăng tốc luyện đề vận dụng cao.";
+
+            drawRadarChart(scores, labels);
+        }
+        function drawRadarChart(scores, labels) {
+            const cx = 130, cy = 110, r = 75;
+            const angles = [-Math.PI/2, 0, Math.PI/2, Math.PI];
+            let grid = '';
+            [0.33, 0.66, 1].forEach(scale => {
+                const pts = angles.map(a => `${cx + Math.cos(a)*r*scale},${cy + Math.sin(a)*r*scale}`).join(' ');
+                grid += `<polygon points="${pts}" fill="none" stroke="currentColor" class="text-slate-200 dark:text-slate-700" stroke-width="1"/>`;
+            });
+            const dataPts = scores.map((s, i) => `${cx + Math.cos(angles[i])*r*(s/5)},${cy + Math.sin(angles[i])*r*(s/5)}`).join(' ');
+            const lbls = [
+                `<text x="${cx}" y="${cy-r-10}" text-anchor="middle" class="fill-slate-500 text-[10px] font-bold">${labels[0]}</text>`,
+                `<text x="${cx+r+8}" y="${cy+3}" text-anchor="start" class="fill-slate-500 text-[10px] font-bold">${labels[1]}</text>`,
+                `<text x="${cx}" y="${cy+r+16}" text-anchor="middle" class="fill-slate-500 text-[10px] font-bold">${labels[2]}</text>`,
+                `<text x="${cx-r-8}" y="${cy+3}" text-anchor="end" class="fill-slate-500 text-[10px] font-bold">${labels[3]}</text>`
+            ].join('');
+            document.getElementById('radar-chart').innerHTML = `${grid}<polygon points="${dataPts}" fill="rgba(79,70,229,0.25)" stroke="#4F46E5" stroke-width="2.5"/>${lbls}`;
+        }
+        async function analyzeSurveyWithAI() {
+            const btn = document.getElementById('btn-ai-survey');
+            const out = document.getElementById('sv-ai-result');
+            btn.disabled = true; btn.innerText = "Gemini AI đang phân tích hồ sơ DNA...";
+            const subj = document.getElementById('sv-subject').value;
+            const goal = document.getElementById('sv-goal').value;
+            const style = document.querySelector('input[name="sv-style"]:checked')?.value;
+            const reply = await callGemini(
+                `Học sinh học ${subj}, mục tiêu ${goal}, phong cách ${style}. Hãy đưa ra 1 chiến lược học ngắn gọn 3 gạch đầu dòng bằng tiếng Việt.`,
+                "Bạn là chuyên gia giáo dục EduMatch AI."
+            );
+            out.innerHTML = reply ? reply.replace(/\n/g, '<br>') : `<strong>Chiến lược AI đề xuất cho môn ${subj} (${goal}):</strong><br>• Tập trung 60% thời lượng vào các chuyên đề còn yếu theo biểu đồ Radar.<br>• Ưu tiên chọn gia sư phong cách <strong>${style}</strong> để tối ưu tốc độ tiếp thu.<br>• Duy trì 2 buổi 1-1/tuần kết hợp 2 phiên Pomodoro tự luyện bài tập AI giao.`;
+            btn.disabled = false; btn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i> Phân tích sâu bằng Gemini AI & Lưu Learner DNA`;
+            lucide.createIcons();
+            showToast("Đã lưu hồ sơ Learner DNA của bạn!");
+        }
+        function applySurveyToMarketplace() {
+            document.getElementById('filter-subject').value = document.getElementById('sv-subject').value;
+            switchView('student-home');
+            renderTutors();
+            document.getElementById('marketplace-section').scrollIntoView({ behavior: 'smooth' });
+        }
+        function resetSurvey() {
+            document.getElementById('sv-base').value = 3; document.getElementById('sv-logic').value = 3;
+            document.getElementById('sv-speed').value = 3; document.getElementById('sv-present').value = 3;
+            updateSurveyLive(); showToast("Đã đặt lại biểu mẫu khảo sát.");
+        }
+
+        // --- STUDENT: MATERIALS ---
+        function renderMaterials() {
+            const q = (document.getElementById('mat-search')?.value || '').toLowerCase();
+            const subj = document.getElementById('mat-filter-subject')?.value || 'all';
+            const type = document.getElementById('mat-filter-type')?.value || 'all';
+            const src = document.getElementById('mat-filter-source')?.value || 'all';
+
+            const total = appState.materials.length;
+            const done = appState.materials.filter(m => m.status === 'Hoàn thành').length;
+            const prog = appState.materials.filter(m => m.status === 'Đang học').length;
+            const fromTutor = appState.materials.filter(m => m.source === 'Gia sư giao').length;
+
+            document.getElementById('mat-stats').innerHTML = [
+                { l: 'Tổng học liệu', v: total, c: 'text-indigo-600' },
+                { l: 'Đã hoàn thành', v: done, c: 'text-emerald-600' },
+                { l: 'Đang học', v: prog, c: 'text-amber-500' },
+                { l: 'Gia sư giao', v: fromTutor, c: 'text-violet-600' }
+            ].map(s => `<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft"><div class="text-xs text-slate-500">${s.l}</div><div class="font-display font-extrabold text-2xl ${s.c} mt-1">${s.v}</div></div>`).join('');
+
+            const list = appState.materials.filter(m =>
+                m.title.toLowerCase().includes(q) && (subj === 'all' || m.subject === subj) && (type === 'all' || m.type === type) && (src === 'all' || m.source === src)
+            );
+
+            document.getElementById('materials-grid').innerHTML = list.map(m => {
+                const stColor = m.status === 'Hoàn thành' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400' : m.status === 'Đang học' ? 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-400' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
+                return `
+                <div class="bento-card bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-soft flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-[11px] font-bold">${m.subject} · ${m.type}</span>
+                            <span class="text-[11px] font-semibold ${m.source === 'Gia sư giao' ? 'text-violet-600' : 'text-slate-400'}">${m.source}</span>
+                        </div>
+                        <h3 onclick="openMaterialModal('${m.id}')" class="cursor-pointer font-display font-bold text-base text-slate-900 dark:text-white hover:text-indigo-600 mb-1.5">${m.title}</h3>
+                        <p class="text-xs text-slate-500 line-clamp-2 mb-4">${m.content}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                        <button onclick="cycleMaterialStatus('${m.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${stColor}" title="Bấm để đổi trạng thái">${m.status} ↻</button>
+                        <button onclick="openMaterialModal('${m.id}')" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Mở & Hỏi AI →</button>
+                    </div>
+                </div>`;
+            }).join('');
+            lucide.createIcons();
+        }
+        function cycleMaterialStatus(id) {
+            const m = appState.materials.find(x => x.id === id);
+            const order = ['Chưa học', 'Đang học', 'Hoàn thành'];
+            m.status = order[(order.indexOf(m.status) + 1) % order.length];
+            saveState(); renderMaterials();
+        }
+        function openAddMaterialModal() { openModal('add-material-modal'); }
+        function saveNewMaterial(e) {
+            e.preventDefault();
+            appState.materials.unshift({
+                id: 'm-' + Date.now(),
+                title: document.getElementById('nm-title').value,
+                subject: document.getElementById('nm-subject').value,
+                type: document.getElementById('nm-type').value,
+                source: 'Tự tải lên', sender: 'Cá nhân', date: 'Vừa xong', due: '', status: 'Chưa học',
+                content: document.getElementById('nm-content').value || 'Tài liệu ôn tập cá nhân.'
+            });
+            saveState(); e.target.reset(); closeModal('add-material-modal'); renderMaterials();
+            showToast("Đã thêm học liệu mới vào kho!");
+        }
+        function openMaterialModal(id) {
+            activeMaterialId = id;
+            const m = appState.materials.find(x => x.id === id);
+            document.getElementById('mat-m-meta').innerText = `${m.subject} · ${m.type} · ${m.sender}`;
+            document.getElementById('mat-m-title').innerText = m.title;
+            document.getElementById('mat-m-content').innerText = m.content;
+            document.getElementById('mat-ai-output').classList.add('hidden');
+            openModal('material-modal');
+        }
+        async function aiSummarizeMaterial() {
+            const m = appState.materials.find(x => x.id === activeMaterialId);
+            const out = document.getElementById('mat-ai-output');
+            out.classList.remove('hidden'); out.innerText = "AI đang tóm tắt trọng tâm tài liệu...";
+            const res = await callGemini(`Tóm tắt 3 ý trọng tâm nhất cho tài liệu "${m.title}": ${m.content}`, "Trợ lý học tập EduMatch AI, trả lời ngắn gọn bằng tiếng Việt.");
+            out.innerHTML = `<strong>Tóm tắt trọng tâm AI:</strong><br>` + (res ? res.replace(/\n/g, '<br>') : `• Nắm chắc định nghĩa và điều kiện áp dụng cốt lõi trong "${m.title}".<br>• Luyện tập các bài toán điển hình từ dễ đến khó để tránh sai sót bước trình bày.<br>• Ghi chú lại công thức hay nhầm lẫn để ôn lại trước buổi học gia sư tới.`);
+        }
+        function aiQuizMaterial() {
+            const m = appState.materials.find(x => x.id === activeMaterialId);
+            const out = document.getElementById('mat-ai-output');
+            out.classList.remove('hidden');
+            out.innerHTML = `
+                <div class="font-bold text-indigo-700 dark:text-indigo-300">Quiz ôn tập nhanh cho "${m.title}"</div>
+                <div class="space-y-2">
+                    <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                        <div class="font-semibold mb-1.5">Câu 1: Bước quan trọng nhất trước khi áp dụng công thức cốt lõi là gì?</div>
+                        <div class="flex gap-2">
+                            <button onclick="this.className='px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold'" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">A. Kiểm tra điều kiện xác định ✓</button>
+                            <button onclick="this.className='px-2.5 py-1 rounded-lg bg-rose-500 text-white'" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">B. Tính nhẩm kết quả ngay</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- STUDENT: SCHEDULE, POMODORO & TASKS ---
+        function renderScheduleWorkspace() {
+            document.getElementById('stat-study-hours').innerText = appState.studyHours.toFixed(1);
+            document.getElementById('stat-hours-bar').style.width = Math.min(100, Math.round((appState.studyHours / 12) * 100)) + '%';
+            const doneT = appState.tasks.filter(t => t.done).length;
+            document.getElementById('stat-tasks-done').innerText = `${doneT} / ${appState.tasks.length}`;
+
+            const days = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+            document.getElementById('weekly-grid').innerHTML = days.map(d => {
+                const items = appState.schedule.filter(s => s.day === d);
+                return `
+                <div class="bg-slate-50 dark:bg-slate-950/60 rounded-2xl p-2.5 border border-slate-200/60 dark:border-slate-800 min-h-[160px]">
+                    <div class="text-xs font-extrabold text-center text-slate-500 mb-2 pb-1 border-b border-slate-200/60 dark:border-slate-800">${d}</div>
+                    <div class="space-y-2">
+                        ${items.map(it => {
+                            const cls = it.cat === 'tutor' ? 'bg-indigo-100 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-200 border-indigo-200 dark:border-indigo-800' : it.cat === 'exam' ? 'bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-200 border-amber-200 dark:border-amber-800' : 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800';
+                            return `<div ${it.hasReport ? 'onclick="openReportModal()"' : ''} class="${it.hasReport ? 'cursor-pointer' : ''} p-2 rounded-xl border text-[11px] ${cls}">
+                                <div class="font-bold">${it.time}</div>
+                                <div class="leading-tight mt-0.5">${it.title}</div>
+                                ${it.hasReport ? '<div class="text-[10px] underline mt-1 font-bold">Xem Báo cáo AI</div>' : ''}
+                            </div>`;
+                        }).join('')}
+                    </div>
+                </div>`;
+            }).join('');
+
+            document.getElementById('study-tasks-list').innerHTML = appState.tasks.map(t => `
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800">
+                    <label class="flex items-center gap-2 cursor-pointer flex-1 text-xs ${t.done ? 'line-through text-slate-400' : ''}">
+                        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleStudyTask('${t.id}')" class="accent-indigo-600 rounded">
+                        <span>${t.title}</span>
+                    </label>
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${t.priority === 'Cao' ? 'bg-rose-100 text-rose-600' : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${t.priority}</span>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+        function openAddSessionModal() { openModal('add-session-modal'); }
+        function saveNewSession(e) {
+            e.preventDefault();
+            appState.schedule.push({ id: 's-' + Date.now(), day: document.getElementById('ns-day').value, time: document.getElementById('ns-time').value, title: document.getElementById('ns-title').value, cat: document.getElementById('ns-cat').value });
+            saveState(); e.target.reset(); closeModal('add-session-modal'); renderScheduleWorkspace();
+            showToast("Đã thêm phiên học vào thời khóa biểu tuần!");
+        }
+        function addStudyTask(e) {
+            e.preventDefault();
+            const title = document.getElementById('new-task-title').value.trim();
+            if (!title) return;
+            appState.tasks.unshift({ id: 't-' + Date.now(), title, priority: document.getElementById('new-task-priority').value, done: false });
+            document.getElementById('new-task-title').value = '';
+            saveState(); renderScheduleWorkspace();
+        }
+        function toggleStudyTask(id) {
+            const t = appState.tasks.find(x => x.id === id);
+            t.done = !t.done; saveState(); renderScheduleWorkspace();
+        }
+
+        // Pomodoro Timer
+        let pomoSeconds = 25 * 60, pomoInterval = null, pomoMinutes = 25;
+        function updatePomoDisplay() {
+            const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
+            const s = String(pomoSeconds % 60).padStart(2, '0');
+            document.getElementById('pomo-display').innerText = `${m}:${s}`;
+        }
+        function setPomodoroMode(mins, btn) {
+            clearInterval(pomoInterval); pomoInterval = null;
+            pomoMinutes = mins; pomoSeconds = mins * 60;
+            document.getElementById('pomo-toggle-btn').innerText = 'Bắt đầu';
+            document.querySelectorAll('.pomo-mode-btn').forEach(b => b.className = 'pomo-mode-btn flex-1 py-1.5 rounded-lg bg-white/10 text-xs font-semibold');
+            btn.className = 'pomo-mode-btn flex-1 py-1.5 rounded-lg bg-indigo-600 text-xs font-bold';
+            updatePomoDisplay();
+        }
+        function togglePomodoro() {
+            const btn = document.getElementById('pomo-toggle-btn');
+            if (pomoInterval) { clearInterval(pomoInterval); pomoInterval = null; btn.innerText = 'Tiếp tục'; }
+            else {
+                btn.innerText = 'Tạm dừng';
+                pomoInterval = setInterval(() => {
+                    if (pomoSeconds > 0) { pomoSeconds--; updatePomoDisplay(); }
+                    else { clearInterval(pomoInterval); pomoInterval = null; logPomodoroSession(); }
+                }, 1000);
+            }
+        }
+        function resetPomodoro() { clearInterval(pomoInterval); pomoInterval = null; pomoSeconds = pomoMinutes * 60; document.getElementById('pomo-toggle-btn').innerText = 'Bắt đầu'; updatePomoDisplay(); }
+        function logPomodoroSession() {
+            appState.studyHours += +(pomoMinutes / 60).toFixed(2);
+            saveState(); renderScheduleWorkspace(); resetPomodoro();
+            showToast(`Đã ghi nhận +${pomoMinutes} phút tập trung vào thống kê tuần!`);
+        }
+
+        // --- STUDENT: AI ADVISOR & ROADMAP ---
+        async function generateAIRoadmap() {
+            const btn = document.getElementById('rm-btn'), out = document.getElementById('rm-output');
+            btn.disabled = true; btn.innerText = "AI đang thiết kế lộ trình...";
+            const subj = document.getElementById('rm-subject').value, goal = document.getElementById('rm-goal').value, dur = document.getElementById('rm-duration').value;
+            const res = await callGemini(`Lập lộ trình 3 giai đoạn học ${subj}, mục tiêu ${goal}, trong ${dur}. Ngắn gọn, rõ ràng bằng tiếng Việt.`, "Chuyên gia giáo dục EduMatch AI.");
+            out.classList.remove('text-center', 'py-10');
+            out.innerHTML = `<div class="text-left space-y-2 text-slate-700 dark:text-slate-200 leading-relaxed">` + (res ? res.replace(/\n/g, '<br>') : `<strong>Giai đoạn 1 (30% thời gian):</strong> Hệ thống hóa nền tảng ${subj} và vá lỗ hổng kiến thức.<br><strong>Giai đoạn 2 (40% thời gian):</strong> Chuyên sâu các dạng bài phân hóa & tăng tốc độ xử lý.<br><strong>Giai đoạn 3 (30% thời gian):</strong> Luyện đề bấm giờ thực chiến để chạm mốc <strong>${goal}</strong>.`) + `</div>`;
+            btn.disabled = false; btn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i> Khởi tạo lộ trình bằng AI`;
+            lucide.createIcons();
+        }
+        async function sendAdvisorMessage(e) {
+            e.preventDefault();
+            const inp = document.getElementById('advisor-input'), text = inp.value.trim();
+            if (!text) return;
+            const box = document.getElementById('advisor-messages');
+            box.innerHTML += `<div class="flex justify-end"><div class="bg-indigo-600 text-white rounded-2xl rounded-tr-none px-4 py-2 max-w-[85%]">${text}</div></div>`;
+            inp.value = ''; box.scrollTop = box.scrollHeight;
+            const reply = await callGemini(text, "Bạn là AI Cố vấn học tập EduMatch AI, trả lời ngắn gọn 2-3 câu bằng tiếng Việt.");
+            box.innerHTML += `<div class="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tl-none px-4 py-2 max-w-[85%] text-slate-800 dark:text-slate-200">${reply || "Bạn nên duy trì 2-3 buổi/tuần cùng gia sư kết hợp Pomodoro 25 phút mỗi ngày để đạt hiệu quả tốt nhất nhé!"}</div>`;
+            box.scrollTop = box.scrollHeight;
+        }
+
+        // --- TUTOR: STUDENT CRM & 360 WORKSPACE ---
+        function renderTutorCRM() {
+            const pill = document.getElementById('tutor-verified-pill');
+            if (appState.tutorProfile.status === 'verified') {
+                pill.className = 'px-3 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 text-xs font-bold';
+                pill.innerText = '✓ Hồ sơ Đã xác minh (Verified)';
+            }
+
+            document.getElementById('tutor-kpis').innerHTML = [
+                { l: 'Học sinh đang kèm', v: appState.crmStudents.length, c: 'text-indigo-600' },
+                { l: 'Buổi dạy tuần này', v: '12 buổi', c: 'text-emerald-600' },
+                { l: 'Yêu cầu chờ duyệt', v: appState.pendingRequests.length, c: 'text-rose-500' },
+                { l: 'Đánh giá trung bình', v: '4.98 ★', c: 'text-amber-500' }
+            ].map(k => `<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft"><div class="text-xs text-slate-500">${k.l}</div><div class="font-display font-extrabold text-2xl ${k.c} mt-1">${k.v}</div></div>`).join('');
+
+            document.getElementById('pending-count-badge').innerText = appState.pendingRequests.length;
+            document.getElementById('pending-requests-list').innerHTML = appState.pendingRequests.length ? appState.pendingRequests.map(r => `
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="font-bold text-sm">${r.studentName} · <span class="text-indigo-600">${r.subject}</span></div>
+                        <div class="text-xs text-slate-500">Khung giờ: <strong>${r.slot}</strong> · Ghi chú: ${r.note}</div>
+                    </div>
+                    <div class="flex gap-2 shrink-0">
+                        <button onclick="approveRequest('${r.id}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Chấp nhận</button>
+                        <button onclick="rejectRequest('${r.id}')" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">Từ chối</button>
+                    </div>
+                </div>
+            `).join('') : '<div class="text-xs text-slate-400 text-center py-3">Hiện không có yêu cầu học thử mới nào.</div>';
+
+            const q = (document.getElementById('crm-search')?.value || '').toLowerCase();
+            const f = document.getElementById('crm-filter')?.value || 'all';
+            const list = appState.crmStudents.filter(s => s.name.toLowerCase().includes(q) && (f === 'all' || s.status === f));
+
+            document.getElementById('crm-table-body').innerHTML = list.map(s => `
+                <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                    <td class="py-3 px-3"><div class="font-bold">${s.name}</div><div class="text-xs text-slate-500">${s.grade}</div></td>
+                    <td class="py-3 px-3 text-xs">${s.goal}</td>
+                    <td class="py-3 px-3"><div class="flex items-center gap-2"><div class="w-20 h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-full bg-indigo-600 rounded-full" style="width:${s.progress}%"></div></div><span class="text-xs font-bold">${s.progress}%</span></div></td>
+                    <td class="py-3 px-3 text-xs"><div>${s.nextSession}</div><div class="text-slate-400">Còn ${s.remaining} buổi</div></td>
+                    <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${s.status === 'Cần chú ý' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}">${s.status}</span></td>
+                    <td class="py-3 px-3 text-right"><button onclick="openStudent360('${s.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-xs font-bold hover:bg-indigo-600 hover:text-white transition-colors">Mở hồ sơ</button></td>
+                </tr>
+            `).join('');
+        }
+        function approveRequest(id) {
+            const idx = appState.pendingRequests.findIndex(r => r.id === id);
+            if (idx === -1) return;
+            const r = appState.pendingRequests.splice(idx, 1)[0];
+            appState.crmStudents.unshift({ id: 'st-' + Date.now(), name: r.studentName, grade: r.subject, goal: r.note, progress: 10, nextSession: r.slot, remaining: 1, status: "Học thử", style: "Đang cập nhật từ khảo sát", gaps: "Cần đánh giá ở buổi học thử", logs: [] });
+            saveState(); renderTutorCRM(); showToast(`Đã chấp nhận học sinh ${r.studentName} vào danh sách CRM!`);
+        }
+        function rejectRequest(id) {
+            appState.pendingRequests = appState.pendingRequests.filter(r => r.id !== id);
+            saveState(); renderTutorCRM(); showToast("Đã từ chối yêu cầu học thử.");
+        }
+        function openStudent360(id) {
+            activeStudentId = id;
+            const s = appState.crmStudents.find(x => x.id === id);
+            document.getElementById('s360-name').innerText = s.name;
+            document.getElementById('s360-sub').innerText = `${s.grade} · Mục tiêu: ${s.goal}`;
+            document.getElementById('s360-style').innerText = s.style;
+            document.getElementById('s360-gaps').innerText = s.gaps;
+            renderS360Logs(s);
+            switchS360Tab('overview');
+            openModal('student-360-modal');
+        }
+        function renderS360Logs(s) {
+            document.getElementById('s360-logs-list').innerHTML = s.logs.length ? s.logs.map(l => `
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs">
+                    <div class="font-bold text-indigo-600">${l.date} — ${l.topic}</div>
+                    <div class="text-slate-600 dark:text-slate-300 mt-0.5">${l.note}</div>
+                </div>
+            `).join('') : '<div class="text-xs text-slate-400">Chưa có nhật ký buổi học.</div>';
+        }
+        function switchS360Tab(tab) {
+            ['overview', 'logs', 'assign'].forEach(t => {
+                document.getElementById(`s360-p-${t}`).classList.toggle('hidden', t !== tab);
+                document.getElementById(`s360-t-${t}`).className = t === tab ? 'pb-2.5 border-b-2 border-indigo-600 text-indigo-600' : 'pb-2.5 border-b-2 border-transparent text-slate-500';
+            });
+        }
+        function saveSessionLog() {
+            const topic = document.getElementById('s360-new-topic').value.trim();
+            const note = document.getElementById('s360-new-note').value.trim();
+            if (!topic) return showToast("Nhập chủ đề buổi học!");
+            const s = appState.crmStudents.find(x => x.id === activeStudentId);
+            s.logs.unshift({ date: "Hôm nay", topic, note: note || "Học sinh tiếp thu tốt." });
+            document.getElementById('s360-new-topic').value = ''; document.getElementById('s360-new-note').value = '';
+            saveState(); renderS360Logs(s); showToast("Đã lưu nhật ký buổi học!");
+        }
+        async function aiDraftParentReport() {
+            const s = appState.crmStudents.find(x => x.id === activeStudentId);
+            const topic = document.getElementById('s360-new-topic').value.trim() || "Chuyên đề hôm nay";
+            const note = document.getElementById('s360-new-note').value.trim() || "Học sinh tập trung tốt";
+            const box = document.getElementById('s360-ai-draft');
+            box.classList.remove('hidden'); box.innerText = "AI đang soạn báo cáo gửi phụ huynh...";
+            const res = await callGemini(`Soạn tin nhắn báo cáo ngắn gọn, lịch sự gửi phụ huynh về buổi học của ${s.name}, chủ đề ${topic}, ghi chú: ${note}.`, "Gia sư chuyên nghiệp EduMatch AI.");
+            box.innerText = res || `Kính gửi anh/chị phụ huynh,\nHôm nay em ${s.name} đã hoàn thành tốt nội dung "${topic}". Nhận xét: ${note}. Em đã giao thêm phiếu bài tập củng cố trên hệ thống EduMatch AI để con ôn luyện trước buổi tới ạ!`;
+        }
+        function assignMaterialToStudent(e) {
+            e.preventDefault();
+            const s = appState.crmStudents.find(x => x.id === activeStudentId);
+            const title = document.getElementById('asg-title').value;
+            appState.materials.unshift({
+                id: 'm-' + Date.now(), title, subject: s.grade.split('·')[1]?.trim() || 'Toán',
+                type: document.getElementById('asg-type').value, source: 'Gia sư giao', sender: 'Gia sư của bạn',
+                date: 'Vừa giao', due: document.getElementById('asg-due').value, status: 'Chưa học',
+                content: document.getElementById('asg-note').value || 'Hoàn thành trước buổi học tiếp theo.'
+            });
+            addNotification(`Gia sư vừa giao học liệu mới: "${title}"`);
+            saveState(); e.target.reset(); closeModal('student-360-modal');
+            showToast("Đã giao học liệu! Hãy chuyển sang vai trò Học sinh -> Học liệu để xem đồng bộ.");
+        }
+
+        // --- TUTOR: PROFILE & VERIFICATION ---
+        function simulateUpload(key) {
+            appState.tutorProfile.uploads[key] = true;
+            saveState(); updateTutorProfileState();
+            showToast("Đã tải lên tệp xác minh thành công!");
+        }
+        function updateTutorProfileState() {
+            const up = appState.tutorProfile.uploads;
+            const ekycDone = up.ekycFront && up.ekycBack && up.ekycSelfie && document.getElementById('tp-fullname').value.trim();
+            const eduDone = up.degree && document.getElementById('tp-uni').value.trim();
+            const methodDone = document.getElementById('tp-headline').value.trim() && document.getElementById('tp-bio').value.trim();
+            const mediaDone = up.video || up.lessonPlan;
+            const policyDone = document.getElementById('tp-policy').checked;
+
+            let pct = 0;
+            if (ekycDone) pct += 25; else if (up.ekycFront || up.ekycBack || up.ekycSelfie) pct += 10;
+            if (eduDone) pct += 25;
+            if (methodDone) pct += 20;
+            if (mediaDone) pct += 15;
+            if (policyDone) pct += 15;
+
+            document.getElementById('prof-percent').innerText = pct + '%';
+            document.getElementById('chk-ekyc-badge').innerText = ekycDone ? '✓ Đã hoàn tất' : 'Chưa đủ tệp';
+            document.getElementById('chk-ekyc-badge').className = ekycDone ? 'text-xs font-bold text-emerald-600' : 'text-xs font-bold text-amber-600';
+            document.getElementById('chk-media-badge').innerText = mediaDone ? '✓ Đã tải lên' : 'Khuyến nghị';
+
+            ['ekycFront', 'ekycBack', 'ekycSelfie', 'video', 'lessonPlan'].forEach(k => {
+                const b = document.getElementById(`btn-up-${k}`);
+                if (b && up[k]) {
+                    b.className = 'px-3 py-2 rounded-xl border border-emerald-400 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 text-xs font-bold flex items-center gap-1.5';
+                    b.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Đã tải lên`;
+                }
+            });
+
+            const badge = document.getElementById('prof-status-badge');
+            const demoBtn = document.getElementById('btn-demo-approve');
+            if (appState.tutorProfile.status === 'verified') {
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-xs font-bold';
+                badge.innerText = '✓ Đã xác minh (Verified)';
+                demoBtn.classList.add('hidden');
+            } else if (appState.tutorProfile.status === 'pending') {
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-sky-300 text-slate-950 text-xs font-bold';
+                badge.innerText = 'Đang xét duyệt';
+                demoBtn.classList.remove('hidden');
+            } else {
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-900 text-xs font-bold';
+                badge.innerText = (ekycDone && eduDone && methodDone && policyDone) ? 'Sẵn sàng gửi duyệt' : 'Chưa đủ điều kiện duyệt';
+                demoBtn.classList.add('hidden');
+            }
+            lucide.createIcons();
+        }
+        function submitTutorVerification() {
+            const up = appState.tutorProfile.uploads;
+            if (!(up.ekycFront && up.ekycBack && up.ekycSelfie)) return showToast("Vui lòng tải đủ 3 ảnh eKYC ở mục 1 trước khi gửi duyệt!");
+            appState.tutorProfile.status = 'pending';
+            saveState(); updateTutorProfileState();
+            showToast("Đã gửi hồ sơ xét duyệt! Bạn có thể bấm nút Demo Admin duyệt ngay.");
+        }
+        function demoApproveTutor() {
+            appState.tutorProfile.status = 'verified';
+            saveState(); updateTutorProfileState();
+            showToast("Chúc mừng! Hồ sơ gia sư của bạn đã được xác minh Verified.");
+        }
+        async function reviewTutorProfileWithAI() {
+            const box = document.getElementById('ai-prof-feedback');
+            box.innerText = "AI đang chấm điểm hồ sơ gia sư của bạn...";
+            const hl = document.getElementById('tp-headline').value, bio = document.getElementById('tp-bio').value;
+            const res = await callGemini(`Đánh giá hồ sơ gia sư: Tiêu đề "${hl}", Giới thiệu "${bio}". Chấm điểm /100 và gợi ý 2 điểm tối ưu ngắn gọn bằng tiếng Việt.`, "Chuyên gia tối ưu hồ sơ EduMatch AI.");
+            box.innerHTML = res ? res.replace(/\n/g, '<br>') : `<strong>Điểm hấp dẫn hồ sơ: 88/100</strong><br>• <strong>Điểm mạnh:</strong> Nêu rõ thế mạnh chuyên môn và phương pháp dạy từ bản chất.<br>• <strong>Gợi ý tối ưu:</strong> Nên thêm 1 con số kết quả cụ thể (VD: "85% học sinh đạt 8.5+") và tải thêm Video giới thiệu 1 phút để tăng 2.5x tỷ lệ đặt học thử.`;
+        }
+
+        // --- TUTOR: INCOME & AVAILABILITY MATRIX ---
+        function updateIncomeEstimator() {
+            const h = Number(document.getElementById('est-hours').value), r = Number(document.getElementById('est-rate').value);
+            document.getElementById('est-hours-label').innerText = `${h} giờ`;
+            document.getElementById('est-rate-label').innerText = r.toLocaleString('vi-VN') + 'đ';
+            document.getElementById('est-result').innerText = Math.round(h * 4 * r * 0.88).toLocaleString('vi-VN') + 'đ';
+        }
+        function renderAvailabilityMatrix() {
+            const days = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+            const shifts = ['Sáng (8h-11h)', 'Chiều (14h-17h)', 'Tối (19h-22h)'];
+            let html = `<table class="w-full text-center text-xs"><thead><tr><th class="py-2 text-left text-slate-400">Khung giờ</th>${days.map(d => `<th class="py-2 font-bold">${d}</th>`).join('')}</tr></thead><tbody>`;
+            shifts.forEach((sh, sIdx) => {
+                html += `<tr class="border-t border-slate-100 dark:border-slate-800"><td class="py-2.5 text-left font-medium text-slate-600 dark:text-slate-300">${sh}</td>`;
+                days.forEach(d => {
+                    const active = appState.tutorProfile.availability[d][sIdx];
+                    html += `<td class="p-1"><button onclick="toggleAvail('${d}',${sIdx})" class="w-full py-2 rounded-xl font-bold transition-all ${active ? 'bg-emerald-500 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}">${active ? 'Rảnh' : '—'}</button></td>`;
+                });
+                html += `</tr>`;
+            });
+            html += `</tbody></table>`;
+            document.getElementById('availability-matrix').innerHTML = html;
+        }
+        function toggleAvail(d, idx) {
+            appState.tutorProfile.availability[d][idx] = appState.tutorProfile.availability[d][idx] ? 0 : 1;
+            saveState(); renderAvailabilityMatrix();
+        }
+        function openReportModal() { openModal('report-modal'); }
+
+        // --- INIT ---
+        function renderAll() {
+            renderNavbar();
+            renderNotifications();
+            renderTutors();
+            switchView(appState.view);
+        }
+        window.addEventListener('DOMContentLoaded', renderAll);
+    </script>
+</body>
+</html>
